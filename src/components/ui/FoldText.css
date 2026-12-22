@@ -1,0 +1,43 @@
+.fold-text { position: relative; }
+.fold-text-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.fold-text-word {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+.fold-text-segment {
+  display: inline-block;
+  perspective: 700px;
+  vertical-align: baseline;
+}
+.fold-text-piece {
+  position: relative;
+  display: inline-block;
+  backface-visibility: hidden;
+  transform-origin: 50% 0%;
+}
+.fold-text-piece::after {
+  content: attr(data-fold-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, #0009, #0003 42%, #fff4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  opacity: var(--fold-crease, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-text-piece { transform: none !important; opacity: 1 !important; }
+  .fold-text-piece::after { opacity: 0 !important; }
+}

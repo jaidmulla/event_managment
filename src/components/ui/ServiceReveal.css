@@ -1,0 +1,30 @@
+/* Mobile cards reveal as they individually enter, without a row delay. */
+.service-reveal {
+  --service-reveal-distance: clamp(32px, 4vw, 56px);
+  --service-reveal-delay: 0ms;
+}
+.service-reveal:nth-child(odd) { --service-reveal-x: calc(-1 * var(--service-reveal-distance)); }
+.service-reveal:nth-child(even) { --service-reveal-x: var(--service-reveal-distance); }
+
+/* Clip movement at the section edges, not at the individual card. */
+#home-services, section:has(.services-stack) { overflow-x: clip; }
+
+@media (min-width: 1025px) {
+  .services-showcase > .service-reveal:nth-child(2) { --service-reveal-delay: 115ms; }
+}
+@media (max-width: 720px) {
+  .service-reveal { --service-reveal-distance: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-reveal[data-service-reveal='pending']:not(:focus-within) { opacity: 0; }
+  .service-reveal[data-service-reveal='shown']:not(:focus-within) {
+    animation: service-card-enter .64s cubic-bezier(.2, .75, .25, 1)
+      var(--service-reveal-delay) backwards;
+  }
+}
+
+@keyframes service-card-enter {
+  from { opacity: 0; translate: var(--service-reveal-x) 0; }
+  to { opacity: 1; translate: 0 0; }
+}

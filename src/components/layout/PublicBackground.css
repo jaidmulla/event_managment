@@ -1,0 +1,17 @@
+.public-layout { position: relative; isolation: isolate; }
+.public-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+/* Shared low-cost dot texture for the public site. */
+.public-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .36;
+  background-image:
+    radial-gradient(circle 1px at 13px 18px, rgba(44, 100, 237, .28) 85%, transparent),
+    radial-gradient(circle 1px at 24px 13px, rgba(225, 102, 24, .31) 85%, transparent);
+  background-size: 43px 53px, 67px 47px;
+}
+
+
+@media print, (forced-colors: active) { .public-backdrop { display: none; } }

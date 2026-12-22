@@ -1,0 +1,76 @@
+.public-layout { --nav-height: 95px; }
+.public-layout .home-section { scroll-margin-top: calc(var(--nav-height) + 10px); }
+.navbar-wrap {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-navbar);
+  padding: 10px clamp(.55rem, 2.4vw, 2.75rem) 0;
+  pointer-events: none;
+  overflow-x: clip;
+}
+.navbar-glass {
+  pointer-events: auto;
+  max-width: 66rem;
+  min-height: 70px;
+  margin-inline: auto;
+  padding: 6px clamp(.65rem, 1.15vw, 1.35rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 450px) minmax(0, 1fr);
+  grid-template-areas: "brand links inquiry";
+  gap: clamp(.5rem, 1vw, 1rem);
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px;
+  background: rgba(255,255,255,.91);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 28px rgba(31,50,81,.10);
+  transition: background-color .22s ease, box-shadow .22s ease;
+}
+.navbar-wrap.is-scrolled .navbar-glass {
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 9px 30px rgba(31,50,81,.14);
+}
+.navbar-brand { grid-area: brand; justify-self: start; display: inline-flex; border-radius: 8px; }
+.navbar-brand__img { display: block; height: 40px; width: auto; border-radius: 8px; }
+.navbar-glass .gooey-nav { grid-area: links; width: 100%; }
+.navbar-inquiry {
+  grid-area: inquiry;
+  justify-self: end;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  border-radius: 10px;
+  padding-inline: 12px;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+.navbar-brand:focus-visible { outline: 2px solid var(--brand-accessible); outline-offset: 3px; }
+@media (min-width: 760px) and (width < 1020px) {
+  .navbar-glass { grid-template-columns: minmax(0, 1fr) minmax(0, 400px) minmax(0, 1fr); }
+  .navbar-brand__img { height: 36px; }
+}
+@media (max-width: 759px) {
+  .public-layout { --nav-height: 106px; }
+  .navbar-wrap { padding-top: 5px; }
+  .navbar-glass {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand inquiry" "links links";
+    min-height: 0;
+    gap: 4px 8px;
+    padding: 7px 8px;
+    border-radius: 14px;
+  }
+  .navbar-brand__img { height: 31px; }
+  .navbar-glass .gooey-nav { max-width: 550px; justify-self: center; }
+  .navbar-glass .gooey-nav__link { min-height: 40px; }
+  .navbar-inquiry { min-height: 32px; padding-inline: 9px; font-size: .75rem; }
+}
+@media (max-width: 540px) {
+  .navbar-glass .gooey-nav__link { min-height: 44px; }
+  .navbar-inquiry { min-height: 36px; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .navbar-glass { transition: none; } }

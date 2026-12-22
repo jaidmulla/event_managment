@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// Trance Events and Management — Firestore Security Rules
+// Spark Plan safe: Firestore + Authentication ONLY (No Firebase Storage).
+// Compressed Base64 images are stored in separate /media documents.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // Admin registry: only admins can read/write (provision first admin doc via Firebase Console)
+    match /admins/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Dynamic Services (Table Booking stays hidden unless admin sets visibility == 'published')
+    match /services/{serviceId} {
+      allow read: if resource.data.visibility == 'published' || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Upcoming Events
+    match /events/{eventId} {
+      allow read: if resource.data.visibility == 'published' || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Hero Banners
+    match /banners/{bannerId} {
+      allow read: if resource.data.visibility == 'published' || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Separate Media Collection (compressed Base64 image dataUrls, max ~900KB per doc)
+    match /media/{mediaId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.size() < 950000;
+      allow delete: if isAdmin();
+    }
+
+    // Public site settings (contact info, about, values, vision, mission, map URL)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Inquiries & Booking Requests: public can CREATE validated records; only admin can READ/UPDATE/DELETE
+    match /inquiries/{inquiryId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'referenceId', 'type', 'fullName', 'phone', 'email',
+          'message', 'status', 'emailStatus', 'createdAt'
+        ])
+        && request.resource.data.type in ['general', 'service', 'booking']
+        && request.resource.data.status == 'new'
+        && request.resource.data.emailStatus in ['pending', 'sent', 'failed']
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 30
+        && isValidEmail(request.resource.data.email)
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 2000;
+    }
+  }
+}

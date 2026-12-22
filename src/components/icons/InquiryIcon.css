@@ -1,0 +1,10 @@
+.inquiry-cta-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  object-fit: contain;
+  transform: translate(1.6px, -1.4px);
+  pointer-events: none;
+}
+.inquiry-cta-icon--light { filter: brightness(0) invert(1); }
+.inquiry-cta-icon--dark { filter: brightness(0) saturate(100%) invert(17%) sepia(37%) saturate(2623%) hue-rotate(358deg) brightness(87%) contrast(94%); }

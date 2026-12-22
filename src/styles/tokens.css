@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Trance Fresh Glass — Global Design Tokens
+   Theme: Premium Light Glassmorphism (Montserrat, Executive Navy & Orange)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (from override spec) */
+  --brand-primary: #F07816;
+  --brand-primary-hover: #DC680C;
+  --brand-accessible: #B94C08;
+  --brand-peach: #FFB88C;
+  --brand-soft-orange: #FFF0E3;
+  --brand-dark: #17212E;
+
+  /* Neutrals & Ambient Pastels */
+  --surface-pure: #FFFFFF;
+  --surface-frosted: #F8FAFC;
+  --surface-ice: #E8F3FF;
+  --surface-lavender: #F0EDFF;
+  --border-silver: #DDE5ED;
+
+  /* Text Tokens */
+  --text-primary: #17212E;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+  --background: #F8FAFC;
+
+  /* Glassmorphism Tokens */
+  --glass-background: rgba(255, 255, 255, 0.72);
+  --glass-background-strong: rgba(255, 255, 255, 0.88);
+  --glass-background-subtle: rgba(255, 255, 255, 0.56);
+  --glass-fallback: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(221, 229, 237, 0.75);
+  --glass-blur: 20px;
+  --glass-blur-mobile: 10px;
+  --glass-shadow: 0 8px 32px rgba(31, 50, 81, 0.08);
+  --glass-shadow-hover: 0 18px 46px rgba(31, 50, 81, 0.13);
+  --glass-shadow-soft: 0 4px 20px rgba(31, 50, 81, 0.05);
+
+  /* Brand & Ambient Gradients */
+  --brand-gradient: linear-gradient(135deg, #FFB88C 0%, #F07816 100%);
+  --brand-gradient-rich: linear-gradient(135deg, #FF9E5E 0%, #F07816 60%, #D95F06 100%);
+  --ambient-gradient: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #E8F3FF 35%,
+    #F0EDFF 65%,
+    #FFF0E3 100%
+  );
+  --aurora-soft:
+    radial-gradient(ellipse 60% 55% at 15% 18%, rgba(255, 184, 140, 0.30) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 85% 15%, rgba(232, 243, 255, 0.85) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 55% at 72% 82%, rgba(240, 237, 255, 0.78) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 45% at 24% 85%, rgba(255, 240, 227, 0.85) 0%, transparent 68%);
+
+  /* Typography */
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playwrite ID', 'Montserrat', Georgia, serif;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-wide: 1360px;
+  --nav-height: 76px;
+  --section-py: clamp(4.25rem, 7vw, 6.5rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-floating: 20;
+  --z-navbar: 100;
+  --z-drawer: 150;
+  --z-modal: 200;
+  --z-toast: 300;
+}

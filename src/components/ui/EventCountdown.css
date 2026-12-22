@@ -1,0 +1,21 @@
+.event-countdown,
+.event-countdown__message {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 10px;
+  inset-block-end: 10px;
+  max-inline-size: calc(100% - 20px);
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 8px;
+  background: rgba(18, 27, 41, .88);
+  color: #fff;
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+}
+
+.event-countdown { padding: 6px 8px; }
+.event-countdown__units { display: flex; align-items: center; gap: 7px; }
+.event-countdown__unit { display: inline-flex; align-items: baseline; gap: 2px; font-size: clamp(.7rem, 2.7vw, .82rem); }
+.event-countdown__label { color: #e2ebf5; font-size: .6rem; font-weight: 500; }
+.event-countdown__message { padding: 5px 8px; font-size: .68rem; font-weight: 600; }

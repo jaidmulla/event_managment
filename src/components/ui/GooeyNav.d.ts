@@ -1,0 +1,21 @@
+import type { ComponentType, ReactNode, MouseEvent } from 'react';
+type GooeyNavItem = { label: string; to: string; icon?: ReactNode; onClick?: (event: MouseEvent<HTMLAnchorElement>) => void };
+declare const GooeyNav: ComponentType<{
+  items: readonly GooeyNavItem[];
+  activeIndex: number;
+  activeKind?: 'location' | 'page';
+  theme?: 'light' | 'dark';
+  frame?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  color?: string;
+  activeTextColor?: string;
+  colors?: string[];
+  particleCount?: number;
+  spread?: number;
+  animationTime?: number;
+  timeVariance?: number;
+  gooeyness?: number;
+  wobble?: number;
+  hoverEffect?: boolean;
+}>;
+export default GooeyNav;
