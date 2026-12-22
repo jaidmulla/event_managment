@@ -6,6 +6,7 @@ import { AuthProvider } from '../context/AuthContext';
 import { DataProvider } from '../context/DataContext';
 import { AppRoutes } from '../App';
 import { eventDay, isEventDate } from '../lib/events';
+import * as firebaseConfig from '../lib/firebase';
 import { fetchEvents, fetchMediaMap, saveEvent } from '../lib/repository';
 import type { EventItem, MediaDocument } from '../types/models';
 import { generateReferenceId, slugify, validateInquiryForm } from '../lib/validation';
@@ -92,6 +93,27 @@ describe('Trance Fresh Glass — Core functional & business rules', () => {
     expect(within(calendar).getByRole('heading', { name: 'Updated sample summit' })).toBeInTheDocument();
     await act(() => saveEvent({ ...first, visibility: 'archived' }));
     expect(within(calendar).getAllByRole('article')).toHaveLength(2);
+  });
+
+  it('shows transparent concept cards on the public site when no upcoming events exist', async () => {
+    preview.events = [];
+    const publicMode = vi.spyOn(firebaseConfig, 'isLocalPreviewAllowed').mockReturnValue(false);
+    try {
+      renderAt('/');
+      const calendar = await screen.findByRole('region', { name: 'Upcoming Events' });
+      expect(await within(calendar).findAllByRole('article')).toHaveLength(3);
+      expect(within(calendar).getByText(/No confirmed public dates have been announced yet/)).toBeInTheDocument();
+      expect(within(calendar).getAllByText('Date not scheduled')).toHaveLength(3);
+      expect(within(calendar).getAllByText('Venue not scheduled')).toHaveLength(3);
+      expect(within(calendar).queryByText(/Sample date:/)).not.toBeInTheDocument();
+      expect(calendar.querySelector('.event-date-badge')).toBeNull();
+      for (const link of within(calendar).getAllByRole('link', { name: 'Plan a similar event' })) {
+        expect(link).toHaveAttribute('href', '/contact?type=general');
+      }
+      expect(await fetchEvents(true)).toHaveLength(0);
+    } finally {
+      publicMode.mockRestore();
+    }
   });
 
   it('replaces and persists the published cover without reloading Home', async () => {
