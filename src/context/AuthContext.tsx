@@ -21,6 +21,13 @@ const DEMO_SESSION_KEY = 'trance_demo_admin_session_v1';
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+async function isAuthorizedAdmin(user: User): Promise<boolean> {
+  const token = await user.getIdTokenResult();
+  if (token.claims.admin === true) return true;
+  const { db, doc, getDoc } = await loadFirebase();
+  return (await getDoc(doc(db, 'admins', user.uid))).exists();
+}
+
 function mapFirebaseUser(u: User): AuthUser {
   return {
     uid: u.uid,
@@ -40,10 +47,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       let stop: (() => void) | undefined;
       void loadFirebase().then(({ getAdminAuth, onAuthStateChanged }) => {
         if (!active) return;
-        stop = onAuthStateChanged(getAdminAuth(), (fbUser) => {
-          setUser(fbUser ? mapFirebaseUser(fbUser) : null);
-          setLoading(false);
-        }, () => { if (active) setLoading(false); });
+        const auth = getAdminAuth();
+        let revision = 0;
+        stop = onAuthStateChanged(auth, (fbUser) => {
+          const current = ++revision;
+          if (!fbUser) {
+            if (active) { setUser(null); setLoading(false); }
+            return;
+          }
+          void isAuthorizedAdmin(fbUser).then((allowed) => {
+            if (!active || current !== revision) return;
+            setUser(allowed ? mapFirebaseUser(fbUser) : null);
+            setLoading(false);
+          }, () => {
+            if (active && current === revision) { setUser(null); setLoading(false); }
+          });
+        }, () => { if (active) { setUser(null); setLoading(false); } });
       }).catch(() => { if (active) setLoading(false); });
       return () => { active = false; stop?.(); };
     }
@@ -70,8 +89,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       throw new Error('Please enter both your email address and password.');
     }
     if (isFirebaseConfigured) {
-      const { getAdminAuth, signInWithEmailAndPassword } = await loadFirebase();
-      const cred = await signInWithEmailAndPassword(getAdminAuth(), email.trim(), password);
+      const { getAdminAuth, signInWithEmailAndPassword, signOut: firebaseSignOut } = await loadFirebase();
+      const auth = getAdminAuth();
+      const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+      try {
+        if (!(await isAuthorizedAdmin(cred.user))) {
+          throw new Error('This account is not authorized to manage Trance Events.');
+        }
+      } catch (error) {
+        await firebaseSignOut(auth);
+        setUser(null);
+        throw error;
+      }
       setUser(mapFirebaseUser(cred.user));
       return;
     }
