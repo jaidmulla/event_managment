@@ -33,8 +33,8 @@ export const AdminSettingsPage: React.FC = () => {
         <h2 style={{ fontSize: '1.1rem' }}>Business Contact &amp; Map</h2>
         <div className="form-grid-2">
           <div className="field">
-            <label className="field__label">Company name</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-company-name">Company name</label>
+            <input id="adminsettings-company-name"
               type="text"
               className="field__control"
               value={form.companyName}
@@ -42,8 +42,8 @@ export const AdminSettingsPage: React.FC = () => {
             />
           </div>
           <div className="field">
-            <label className="field__label">Business phone</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-business-phone">Business phone</label>
+            <input id="adminsettings-business-phone"
               type="text"
               className="field__control"
               value={form.phone}
@@ -54,8 +54,8 @@ export const AdminSettingsPage: React.FC = () => {
 
         <div className="form-grid-2">
           <div className="field">
-            <label className="field__label">Public email</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-public-email">Public email</label>
+            <input id="adminsettings-public-email"
               type="email"
               className="field__control"
               value={form.email}
@@ -63,8 +63,8 @@ export const AdminSettingsPage: React.FC = () => {
             />
           </div>
           <div className="field">
-            <label className="field__label">Notification recipient email (FormSubmit)</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-notification-recipient-email-formsubmit">Notification recipient email (FormSubmit)</label>
+            <input id="adminsettings-notification-recipient-email-formsubmit"
               type="email"
               className="field__control"
               required
@@ -75,8 +75,8 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
 
         <div className="field">
-          <label className="field__label">Approved office address</label>
-          <input
+          <label className="field__label" htmlFor="adminsettings-approved-office-address">Approved office address</label>
+          <input id="adminsettings-approved-office-address"
             type="text"
             className="field__control"
             value={form.address}
@@ -86,8 +86,8 @@ export const AdminSettingsPage: React.FC = () => {
 
         <div className="form-grid-2">
           <div className="field">
-            <label className="field__label">Business hours</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-business-hours">Business hours</label>
+            <input id="adminsettings-business-hours"
               type="text"
               className="field__control"
               value={form.businessHours}
@@ -95,8 +95,8 @@ export const AdminSettingsPage: React.FC = () => {
             />
           </div>
           <div className="field">
-            <label className="field__label">Google Maps embed URL</label>
-            <input
+            <label className="field__label" htmlFor="adminsettings-google-maps-embed-url">Google Maps embed URL</label>
+            <input id="adminsettings-google-maps-embed-url"
               type="url"
               className="field__control"
               placeholder="https://www.google.com/maps/embed?..."
@@ -110,8 +110,8 @@ export const AdminSettingsPage: React.FC = () => {
       <div className="admin-card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h2 style={{ fontSize: '1.1rem' }}>About, Vision &amp; Mission</h2>
         <div className="field">
-          <label className="field__label">About heading</label>
-          <input
+          <label className="field__label" htmlFor="adminsettings-about-heading">About heading</label>
+          <input id="adminsettings-about-heading"
             type="text"
             className="field__control"
             value={form.aboutHeading}
@@ -119,8 +119,8 @@ export const AdminSettingsPage: React.FC = () => {
           />
         </div>
         <div className="field">
-          <label className="field__label">About description</label>
-          <textarea
+          <label className="field__label" htmlFor="adminsettings-about-description">About description</label>
+          <textarea id="adminsettings-about-description"
             className="field__control"
             rows={4}
             value={form.aboutBody}
@@ -129,8 +129,8 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
         <div className="form-grid-2">
           <div className="field">
-            <label className="field__label">Vision statement</label>
-            <textarea
+            <label className="field__label" htmlFor="adminsettings-vision-statement">Vision statement</label>
+            <textarea id="adminsettings-vision-statement"
               className="field__control"
               rows={3}
               value={form.visionText}
@@ -138,8 +138,8 @@ export const AdminSettingsPage: React.FC = () => {
             />
           </div>
           <div className="field">
-            <label className="field__label">Mission statement</label>
-            <textarea
+            <label className="field__label" htmlFor="adminsettings-mission-statement">Mission statement</label>
+            <textarea id="adminsettings-mission-statement"
               className="field__control"
               rows={3}
               value={form.missionText}
@@ -149,7 +149,7 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div className="admin-settings-actions" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <button type="submit" className="btn btn--primary" disabled={saving}>
           {saving ? 'Saving…' : 'Save Settings'}
         </button>

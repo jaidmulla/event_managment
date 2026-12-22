@@ -18,45 +18,45 @@
       "destination": "/index.html"
     },
     {
-      "source": "/admin",
+      "source": "/workspace-8f4c2e71",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/login",
+      "source": "/workspace-8f4c2e71/access",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/services",
+      "source": "/workspace-8f4c2e71/services",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/events",
+      "source": "/workspace-8f4c2e71/events",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/banners",
+      "source": "/workspace-8f4c2e71/banners",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/inquiries/general",
+      "source": "/workspace-8f4c2e71/inquiries/general",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/inquiries/service",
+      "source": "/workspace-8f4c2e71/inquiries/service",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/inquiries/booking",
+      "source": "/workspace-8f4c2e71/inquiries/booking",
       "destination": "/index.html"
     },
     {
-      "source": "/admin/settings",
+      "source": "/workspace-8f4c2e71/settings",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/admin/:path*",
+      "source": "/workspace-8f4c2e71/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",

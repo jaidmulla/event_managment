@@ -65,16 +65,17 @@ export function ImmersiveHero({ publishedSlugs }: { publishedSlugs: readonly str
       tablet: '(min-width: 761px) and (max-width: 1023px)',
       phone: '(max-width: 760px)',
       reduced: '(prefers-reduced-motion: reduce)',
+      shortLandscape: '(max-height: 500px) and (orientation: landscape)',
     }, ({ conditions }) => {
-      if (!conditions || conditions.reduced || !node.getBoundingClientRect().height) return;
+      if (!conditions || conditions.reduced || conditions.shortLandscape || !node.getBoundingClientRect().height) return;
       const clock = { position: 0 };
-      const multiplier = conditions.desktop ? 6 : conditions.tablet ? 4.65 : 3.25;
+      const multiplier = conditions.desktop ? 6 : conditions.tablet ? 3.15 : 2.1;
       const visuals = layers.current.slice();
       let last = -1;
       let prevCurrent = -1;
       let prevUpcoming = -1;
       let prevFallback = -1;
-      const amount = conditions.phone ? .48 : 1;
+      const amount = conditions.phone ? .35 : conditions.tablet ? .65 : 1;
 
       const positionShot = (index: number, camera: number, enter: number, opacity: number) => {
         const image = visuals[index];
@@ -141,7 +142,7 @@ export function ImmersiveHero({ publishedSlugs }: { publishedSlugs: readonly str
         scrollTrigger: {
           trigger: node, pin: true, pinSpacing: true, start: 'top top',
           end: () => '+=' + Math.round(node.getBoundingClientRect().height * multiplier),
-          scrub: conditions.phone ? .43 : .57, invalidateOnRefresh: true, anticipatePin: 1,
+          scrub: conditions.phone ? .32 : conditions.tablet ? .45 : .57, invalidateOnRefresh: true, anticipatePin: 1,
         },
       });
       timeline.to(clock, { position: 1, duration: 1, ease: 'none', onUpdate: draw }, 0);

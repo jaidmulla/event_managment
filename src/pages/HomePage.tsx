@@ -205,7 +205,15 @@ export const HomePage: React.FC = () => {
       <section id="about" className="section home-section" aria-labelledby="about-heading">
         <div className="container container--wide">
           <div className="about-grid">
-            <AnimatedContent distance={38} wipe="up" scale={0.98} duration={0.92} threshold={0.1}>
+            <AnimatedContent className="about-intro" distance={42} duration={0.78} delay={0.08} threshold={0.1}>
+                <span className="eyebrow">
+                  <SectionBadgeIcon section="about" />
+                  About {settings.companyName}
+                </span>
+                <h2 id="about-heading" className="section-heading"><FoldText text={settings.aboutHeading} /></h2>
+            </AnimatedContent>
+
+            <AnimatedContent className="about-visual-wrap" distance={38} wipe="up" scale={0.98} duration={0.92} threshold={0.1}>
               <div className="about-visual">
                 <div className="about-image-frame">
                   <img
@@ -223,13 +231,7 @@ export const HomePage: React.FC = () => {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent distance={42} duration={0.78} stagger={0.07} delay={0.08} threshold={0.1}>
-              <div className="about-copy">
-                <span className="eyebrow">
-                  <SectionBadgeIcon section="about" />
-                  About {settings.companyName}
-                </span>
-                <h2 id="about-heading" className="section-heading"><FoldText text={settings.aboutHeading} /></h2>
+            <AnimatedContent className="about-copy" distance={42} duration={0.78} delay={0.08} threshold={0.1}>
                 <p className="section-lead">{settings.aboutBody}</p>
 
                 <div className="about-pillars">
@@ -250,7 +252,6 @@ export const HomePage: React.FC = () => {
                 <div style={{ paddingTop: 8 }}>
                   <SlideCommit to="/contact" label="Connect With Our Team" />
                 </div>
-              </div>
             </AnimatedContent>
           </div>
         </div>

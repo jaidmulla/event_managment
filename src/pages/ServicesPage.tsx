@@ -16,7 +16,7 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <>
-      <section className="page-hero aurora-canvas">
+      <section className="page-hero aurora-canvas services-list-hero">
         <div className="aurora-orb aurora-orb--peach" aria-hidden="true" />
         <div className="aurora-orb aurora-orb--ice" aria-hidden="true" />
         <div className="container container--wide">
@@ -34,7 +34,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '2.5rem' }}>
+      <section className="section services-list-section" style={{ paddingTop: '2.5rem' }}>
         <div className="container container--wide">
           <div ref={serviceCardsRef} className="services-stack">
             {services.map((svc, idx) => {
@@ -60,12 +60,12 @@ export const ServicesPage: React.FC = () => {
                     <div className="service-feature__content">
                       {isPanoramic ? (
                         <>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                          <div className="service-feature__primary">
+                            <div className="service-feature__header">
                               <span className="icon-chip">
                                 <DynamicServiceIcon service={svc} size={24} />
                               </span>
-                              <div>
+                              <div className="service-feature__identity">
                                 <h2 className="service-feature__title"><FoldText text={svc.title} /></h2>
                                 <div className="service-feature__tagline">{svc.tagline}</div>
                               </div>
@@ -88,11 +88,15 @@ export const ServicesPage: React.FC = () => {
                         </>
                       ) : (
                         <>
-                          <span className="icon-chip">
-                            <DynamicServiceIcon service={svc} size={24} />
-                          </span>
-                          <h2 className="service-feature__title"><FoldText text={svc.title} /></h2>
-                          <div className="service-feature__tagline">{svc.tagline}</div>
+                          <div className="service-feature__header">
+                            <span className="icon-chip">
+                              <DynamicServiceIcon service={svc} size={24} />
+                            </span>
+                            <div className="service-feature__identity">
+                              <h2 className="service-feature__title"><FoldText text={svc.title} /></h2>
+                              <div className="service-feature__tagline">{svc.tagline}</div>
+                            </div>
+                          </div>
                           <p className="service-feature__desc">{svc.shortDescription}</p>
                           <ul className="service-feature__highlights">
                             {svc.highlights.slice(0, 3).map((item) => (
@@ -117,7 +121,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '1rem' }}>
+      <section className="section services-list-cta" style={{ paddingTop: '1rem' }}>
         <div className="container container--wide">
           <AnimatedContent distance={40} scale={0.97} duration={0.8}>
             <GlassPanel radius="xl" className="cta-band">

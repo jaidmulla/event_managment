@@ -103,19 +103,19 @@ export const AdminBannersPage: React.FC = () => {
         </div>
 
         <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Slide</th>
-                <th>Order</th>
-                <th>Visibility</th>
-                <th>Actions</th>
+          <table className="admin-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Slide</th>
+                <th scope="col" role="columnheader">Order</th>
+                <th scope="col" role="columnheader">Visibility</th>
+                <th scope="col" role="columnheader">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {allBanners.map((b) => (
-                <tr key={b.id}>
-                  <td>
+                <tr role="row" key={b.id}>
+                  <td role="cell" data-label="Slide">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <img
                         src={resolveImage(b.coverMediaId, b.coverFallbackKey)}
@@ -132,13 +132,13 @@ export const AdminBannersPage: React.FC = () => {
                       </div>
                     </div>
                   </td>
-                  <td>{b.displayOrder}</td>
-                  <td>
+                  <td role="cell" data-label="Order">{b.displayOrder}</td>
+                  <td role="cell" data-label="Visibility">
                     <span className={`badge ${b.visibility === 'published' ? 'badge--green' : 'badge--slate'}`}>
                       {b.visibility}
                     </span>
                   </td>
-                  <td>
+                  <td role="cell" data-label="Actions">
                     <div style={{ display: 'flex', gap: 8 }}>
                       <button
                         type="button"
@@ -173,15 +173,15 @@ export const AdminBannersPage: React.FC = () => {
           <div className="admin-drawer" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Edit hero banner">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <h2 style={{ fontSize: '1.2rem' }}>{editing.id ? 'Edit Hero Slide' : 'Add Hero Slide'}</h2>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditing(null)}>
+              <button type="button" aria-label="Close editor" className="btn btn--ghost btn--sm" onClick={() => setEditing(null)}>
                 <IconClose size={18} />
               </button>
             </div>
 
             <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div className="field">
-                <label className="field__label">Eyebrow text</label>
-                <input
+                <label className="field__label" htmlFor="adminbanners-eyebrow-text">Eyebrow text</label>
+                <input id="adminbanners-eyebrow-text"
                   type="text"
                   className="field__control"
                   value={editing.eyebrow}
@@ -190,8 +190,8 @@ export const AdminBannersPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Heading line 1 *</label>
-                <input
+                <label className="field__label" htmlFor="adminbanners-heading-line-1">Heading line 1 *</label>
+                <input id="adminbanners-heading-line-1"
                   type="text"
                   required
                   className="field__control"
@@ -201,8 +201,8 @@ export const AdminBannersPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Heading line 2 (orange highlight)</label>
-                <input
+                <label className="field__label" htmlFor="adminbanners-heading-line-2-orange-highlight">Heading line 2 (orange highlight)</label>
+                <input id="adminbanners-heading-line-2-orange-highlight"
                   type="text"
                   className="field__control"
                   value={editing.headingLine2}
@@ -211,8 +211,8 @@ export const AdminBannersPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Subheadline</label>
-                <textarea
+                <label className="field__label" htmlFor="adminbanners-subheadline">Subheadline</label>
+                <textarea id="adminbanners-subheadline"
                   className="field__control"
                   rows={3}
                   value={editing.subheadline}
@@ -222,8 +222,8 @@ export const AdminBannersPage: React.FC = () => {
 
               <div className="form-grid-2">
                 <div className="field">
-                  <label className="field__label">Caption title</label>
-                  <input
+                  <label className="field__label" htmlFor="adminbanners-caption-title">Caption title</label>
+                  <input id="adminbanners-caption-title"
                     type="text"
                     className="field__control"
                     value={editing.captionTitle}
@@ -231,8 +231,8 @@ export const AdminBannersPage: React.FC = () => {
                   />
                 </div>
                 <div className="field">
-                  <label className="field__label">Display order</label>
-                  <input
+                  <label className="field__label" htmlFor="adminbanners-display-order">Display order</label>
+                  <input id="adminbanners-display-order"
                     type="number"
                     min={1}
                     className="field__control"
@@ -243,8 +243,8 @@ export const AdminBannersPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Caption subtitle</label>
-                <input
+                <label className="field__label" htmlFor="adminbanners-caption-subtitle">Caption subtitle</label>
+                <input id="adminbanners-caption-subtitle"
                   type="text"
                   className="field__control"
                   value={editing.captionSubtitle}
@@ -253,8 +253,8 @@ export const AdminBannersPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Visibility</label>
-                <select
+                <label className="field__label" htmlFor="adminbanners-visibility">Visibility</label>
+                <select id="adminbanners-visibility"
                   className="field__control"
                   value={editing.visibility}
                   onChange={(e) => setEditing({ ...editing, visibility: e.target.value as 'published' | 'hidden' })}
@@ -280,7 +280,7 @@ export const AdminBannersPage: React.FC = () => {
 
               {error && <div className="field__error">{error}</div>}
 
-              <div style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
+              <div className="admin-editor-actions" style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
                 <button type="submit" className="btn btn--primary" disabled={saving || uploading}>
                   {saving ? 'Saving…' : 'Save Slide'}
                 </button>

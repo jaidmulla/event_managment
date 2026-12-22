@@ -300,3 +300,28 @@
 
 /* The brush font has long descenders; leave room above the supporting line. */
 .trance-story__copy h1 + p { margin-top: clamp(1.1rem, 2.2vw, 1.75rem); }
+
+/* Portrait screens: keep the hero readable, centered and easy to tap. */
+@media (max-width: 760px) {
+  .trance-story { min-height: 30rem; }
+  .trance-story__body { width: calc(100% - 2rem); padding-top: calc(var(--nav-height) + 1rem); padding-bottom: 1.6rem; }
+  .trance-story__copy h1 { font-size: clamp(2.7rem, 12.4vw, 5.1rem); line-height: .94; text-wrap: balance; }
+  .trance-story__copy p { font-size: clamp(.95rem, 3.8vw, 1.05rem); line-height: 1.55; margin-bottom: 1.15rem; }
+  .trance-story__eyebrow { font-size: .66rem; line-height: 1.4; letter-spacing: .085em; gap: .5rem; }
+  .trance-story__cta { min-height: 48px; font-size: .79rem; border-radius: 12px; padding: .6rem .75rem; }
+  .trance-story__actions { width: min(100%, 26rem); margin-inline: auto; gap: 9px; }
+  .trance-story__actions:has(> a:nth-child(2)) > a { flex: 1 1 0; min-width: 0; }
+  .trance-story__actions:has(> a:only-child) > a { min-width: min(100%, 13rem); }
+  .trance-story__cta .inquiry-cta-icon { width: 22px; height: 22px; flex-basis: 22px; }
+  .trance-story__grade { background: radial-gradient(ellipse 110% 54% at 50% 51%, #0b1523e5 0%, #0b1523a0 53%, #0b152328 100%),linear-gradient(0deg,#11182766,transparent 38%); }
+}
+@media (max-width: 355px) {
+  .trance-story__copy h1 { font-size: clamp(2.45rem, 13.2vw, 2.85rem); }
+  .trance-story__actions:has(> a:nth-child(2)) { max-width: 220px; flex-direction: column; align-items: stretch; }
+  .trance-story__actions:has(> a:nth-child(2)) > a { flex: 0 0 auto; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .trance-story { min-height: 440px; height: auto; }
+  .trance-story__body { padding-top: calc(var(--nav-height) + .65rem); padding-bottom: 1.3rem; }
+  .trance-story__copy h1 { font-size: clamp(2.7rem, 6vw, 4rem); line-height: .94; }
+}

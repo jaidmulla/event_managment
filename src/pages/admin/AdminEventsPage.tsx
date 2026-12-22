@@ -122,27 +122,27 @@ export const AdminEventsPage: React.FC = () => {
           </p>
         ) : (
           <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Event</th>
-                  <th>Date &amp; Time</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+            <table className="admin-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Event</th>
+                  <th scope="col" role="columnheader">Date &amp; Time</th>
+                  <th scope="col" role="columnheader">Location</th>
+                  <th scope="col" role="columnheader">Status</th>
+                  <th scope="col" role="columnheader">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {allEvents.map((evt) => (
-                  <tr key={evt.id}>
-                    <td>
+                  <tr role="row" key={evt.id}>
+                    <td role="cell" data-label="Event">
                       <strong style={{ color: 'var(--text-primary)' }}>{evt.title}</strong>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Date &amp; Time">
                       {evt.eventDate} · {evt.eventTime}
                     </td>
-                    <td>{evt.location}</td>
-                    <td>
+                    <td role="cell" data-label="Location">{evt.location}</td>
+                    <td role="cell" data-label="Status">
                       <span
                         className={`badge ${
                           evt.visibility === 'published' && evt.eventDate >= eventToday
@@ -155,7 +155,7 @@ export const AdminEventsPage: React.FC = () => {
                         {evt.visibility === 'published' && evt.eventDate < eventToday ? 'Inactive' : evt.visibility}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Actions">
                       <div style={{ display: 'flex', gap: 8 }}>
                         <button
                           type="button"
@@ -238,8 +238,8 @@ export const AdminEventsPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Location / venue</label>
-                <input
+                <label className="field__label" htmlFor="adminevents-location-venue">Location / venue</label>
+                <input id="adminevents-location-venue"
                   type="text"
                   className="field__control"
                   value={editing.location}
@@ -249,8 +249,8 @@ export const AdminEventsPage: React.FC = () => {
 
               <div className="form-grid-2">
                 <div className="field">
-                  <label className="field__label">Category</label>
-                  <input
+                  <label className="field__label" htmlFor="adminevents-category">Category</label>
+                  <input id="adminevents-category"
                     type="text"
                     className="field__control"
                     value={editing.category}
@@ -278,8 +278,8 @@ export const AdminEventsPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Summary</label>
-                <textarea
+                <label className="field__label" htmlFor="adminevents-summary">Summary</label>
+                <textarea id="adminevents-summary"
                   className="field__control"
                   rows={3}
                   value={editing.summary}
@@ -304,7 +304,7 @@ export const AdminEventsPage: React.FC = () => {
 
               {error && <div role="alert" className="field__error">{error}</div>}
 
-              <div style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
+              <div className="admin-editor-actions" style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
                 <button type="submit" className="btn btn--primary" disabled={saving || uploading}>
                   {saving ? 'Saving…' : 'Save Event'}
                 </button>

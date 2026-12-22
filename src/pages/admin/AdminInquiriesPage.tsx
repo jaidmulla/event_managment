@@ -148,46 +148,46 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
           </p>
         ) : (
           <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Reference</th>
-                  <th>Customer</th>
-                  {inquiryType === 'service' && <th>Service</th>}
+            <table className="admin-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Reference</th>
+                  <th scope="col" role="columnheader">Customer</th>
+                  {inquiryType === 'service' && <th scope="col" role="columnheader">Service</th>}
                   {inquiryType === 'booking' && (
                     <>
-                      <th>Request For</th>
-                      <th>Preferred Date</th>
+                      <th scope="col" role="columnheader">Request For</th>
+                      <th scope="col" role="columnheader">Preferred Date</th>
                     </>
                   )}
-                  <th>Status</th>
-                  <th>Email</th>
-                  <th>Action</th>
+                  <th scope="col" role="columnheader">Status</th>
+                  <th scope="col" role="columnheader">Email</th>
+                  <th scope="col" role="columnheader">Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {records.map((inq) => (
-                  <tr key={inq.id}>
-                    <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inq.referenceId}</td>
-                    <td>
+                  <tr role="row" key={inq.id}>
+                    <td role="cell" data-label="Reference" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inq.referenceId}</td>
+                    <td role="cell" data-label="Customer">
                       <div style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{inq.fullName}</div>
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{inq.email}</div>
                     </td>
-                    {inquiryType === 'service' && <td>{inq.serviceTitle || '—'}</td>}
+                    {inquiryType === 'service' && <td role="cell" data-label="Service">{inq.serviceTitle || '—'}</td>}
                     {inquiryType === 'booking' && (
                       <>
-                        <td>{inq.eventTitle || inq.serviceTitle || 'Consultation'}</td>
-                        <td>
+                        <td role="cell" data-label="Request For">{inq.eventTitle || inq.serviceTitle || 'Consultation'}</td>
+                        <td role="cell" data-label="Preferred Date">
                           {inq.preferredDate || '—'} {inq.preferredTime ? `· ${inq.preferredTime}` : ''}
                         </td>
                       </>
                     )}
-                    <td>
+                    <td role="cell" data-label="Status">
                       <span className={`badge ${badgeForStatus(inq.status)}`}>
                         {formatInquiryStatusLabel(inq.status)}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Email">
                       <span
                         className={`badge ${
                           inq.emailStatus === 'sent'
@@ -200,7 +200,7 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
                         {inq.emailStatus}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Action">
                       <button
                         type="button"
                         className="btn btn--ghost btn--sm"
@@ -241,7 +241,7 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
                 </span>
                 <h2 style={{ fontSize: '1.2rem' }}>{selected.fullName}</h2>
               </div>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setSelected(null)}>
+              <button type="button" aria-label="Close editor" className="btn btn--ghost btn--sm" onClick={() => setSelected(null)}>
                 <IconClose size={18} />
               </button>
             </div>
@@ -263,8 +263,8 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
             </div>
 
             <div className="field">
-              <label className="field__label">Status</label>
-              <select
+              <label className="field__label" htmlFor="admininquiries-status">Status</label>
+              <select id="admininquiries-status"
                 className="field__control"
                 value={draftStatus}
                 onChange={(e) => setDraftStatus(e.target.value as InquiryStatus)}
@@ -278,8 +278,8 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
             </div>
 
             <div className="field">
-              <label className="field__label">Internal follow-up notes</label>
-              <textarea
+              <label className="field__label" htmlFor="admininquiries-internal-follow-up-notes">Internal follow-up notes</label>
+              <textarea id="admininquiries-internal-follow-up-notes"
                 className="field__control"
                 rows={4}
                 placeholder="Log phone calls, quote references, or team follow-ups…"
@@ -288,7 +288,7 @@ export const AdminInquiriesPage: React.FC<AdminInquiriesPageProps> = ({ inquiryT
               />
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <div className="admin-inquiry-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <button
                 type="button"
                 className="btn btn--primary"

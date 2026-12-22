@@ -189,20 +189,20 @@ export const AdminServicesPage: React.FC = () => {
         </div>
 
         <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Slug</th>
-                <th>Visibility</th>
-                <th>Order</th>
-                <th>Actions</th>
+          <table className="admin-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Service</th>
+                <th scope="col" role="columnheader">Slug</th>
+                <th scope="col" role="columnheader">Visibility</th>
+                <th scope="col" role="columnheader">Order</th>
+                <th scope="col" role="columnheader">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {filtered.map((svc) => (
-                <tr key={svc.id}>
-                  <td>
+                <tr role="row" key={svc.id}>
+                  <td role="cell" data-label="Service">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <img
                         src={resolveImage(svc.coverMediaId, svc.coverFallbackKey)}
@@ -212,14 +212,14 @@ export const AdminServicesPage: React.FC = () => {
                       <strong style={{ color: 'var(--text-primary)' }}>{svc.title}</strong>
                     </div>
                   </td>
-                  <td>/services/{svc.slug}</td>
-                  <td>
+                  <td role="cell" data-label="Slug">/services/{svc.slug}</td>
+                  <td role="cell" data-label="Visibility">
                     <span className={`badge ${svc.visibility === 'published' ? 'badge--green' : 'badge--slate'}`}>
                       {svc.visibility === 'published' ? 'Published' : 'Hidden'}
                     </span>
                   </td>
-                  <td>{svc.displayOrder}</td>
-                  <td>
+                  <td role="cell" data-label="Order">{svc.displayOrder}</td>
+                  <td role="cell" data-label="Actions">
                     <div style={{ display: 'flex', gap: 8 }}>
                       <button
                         type="button"
@@ -251,15 +251,15 @@ export const AdminServicesPage: React.FC = () => {
           <div className="admin-drawer" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Edit service">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <h2 style={{ fontSize: '1.2rem' }}>{editing.id ? 'Edit Service' : 'Add Service'}</h2>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => { if (!saving && !uploading && !gifReading) setEditing(null); }}>
+              <button type="button" aria-label="Close editor" className="btn btn--ghost btn--sm" onClick={() => { if (!saving && !uploading && !gifReading) setEditing(null); }}>
                 <IconClose size={18} />
               </button>
             </div>
 
             <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div className="field">
-                <label className="field__label">Service title *</label>
-                <input
+                <label className="field__label" htmlFor="adminservices-service-title">Service title *</label>
+                <input id="adminservices-service-title"
                   type="text"
                   required
                   className="field__control"
@@ -270,8 +270,8 @@ export const AdminServicesPage: React.FC = () => {
 
               <div className="form-grid-2">
                 <div className="field">
-                  <label className="field__label">URL slug</label>
-                  <input
+                  <label className="field__label" htmlFor="adminservices-url-slug">URL slug</label>
+                  <input id="adminservices-url-slug"
                     type="text"
                     className="field__control"
                     placeholder="auto-generated"
@@ -280,8 +280,8 @@ export const AdminServicesPage: React.FC = () => {
                   />
                 </div>
                 <div className="field">
-                  <label className="field__label">Display order</label>
-                  <input
+                  <label className="field__label" htmlFor="adminservices-display-order">Display order</label>
+                  <input id="adminservices-display-order"
                     type="number"
                     min={1}
                     className="field__control"
@@ -293,8 +293,8 @@ export const AdminServicesPage: React.FC = () => {
 
               <div className="form-grid-2">
                 <div className="field">
-                  <label className="field__label">Visibility</label>
-                  <select
+                  <label className="field__label" htmlFor="adminservices-visibility">Visibility</label>
+                  <select id="adminservices-visibility"
                     className="field__control"
                     value={editing.visibility}
                     onChange={(e) => setEditing({ ...editing, visibility: e.target.value as 'published' | 'hidden' })}
@@ -304,8 +304,8 @@ export const AdminServicesPage: React.FC = () => {
                   </select>
                 </div>
                 <div className="field">
-                  <label className="field__label">Icon category</label>
-                  <select
+                  <label className="field__label" htmlFor="adminservices-icon-category">Icon category</label>
+                  <select id="adminservices-icon-category"
                     className="field__control"
                     value={editing.iconKey}
                     onChange={(e) => setEditing({ ...editing, iconKey: e.target.value as ServiceIconKey })}
@@ -338,8 +338,8 @@ export const AdminServicesPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Tagline</label>
-                <input
+                <label className="field__label" htmlFor="adminservices-tagline">Tagline</label>
+                <input id="adminservices-tagline"
                   type="text"
                   className="field__control"
                   value={editing.tagline}
@@ -348,8 +348,8 @@ export const AdminServicesPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Short description</label>
-                <textarea
+                <label className="field__label" htmlFor="adminservices-short-description">Short description</label>
+                <textarea id="adminservices-short-description"
                   className="field__control"
                   rows={3}
                   value={editing.shortDescription}
@@ -358,8 +358,8 @@ export const AdminServicesPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Detailed overview</label>
-                <textarea
+                <label className="field__label" htmlFor="adminservices-detailed-overview">Detailed overview</label>
+                <textarea id="adminservices-detailed-overview"
                   className="field__control"
                   rows={4}
                   value={editing.overview}
@@ -368,8 +368,8 @@ export const AdminServicesPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Highlights (one per line)</label>
-                <textarea
+                <label className="field__label" htmlFor="adminservices-highlights-one-per-line">Highlights (one per line)</label>
+                <textarea id="adminservices-highlights-one-per-line"
                   className="field__control"
                   rows={3}
                   value={highlightsText}
@@ -378,8 +378,8 @@ export const AdminServicesPage: React.FC = () => {
               </div>
 
               <div className="field">
-                <label className="field__label">Deliverables (one per line)</label>
-                <textarea
+                <label className="field__label" htmlFor="adminservices-deliverables-one-per-line">Deliverables (one per line)</label>
+                <textarea id="adminservices-deliverables-one-per-line"
                   className="field__control"
                   rows={3}
                   value={deliverablesText}
@@ -403,7 +403,7 @@ export const AdminServicesPage: React.FC = () => {
 
               {error && <div className="field__error">{error}</div>}
 
-              <div style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
+              <div className="admin-editor-actions" style={{ display: 'flex', gap: 10, paddingTop: 8 }}>
                 <button type="submit" className="btn btn--primary" disabled={saving || uploading || gifReading}>
                   {saving ? 'Saving…' : 'Save Service'}
                 </button>

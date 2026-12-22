@@ -122,3 +122,39 @@
 }
 
 .footer-link > svg { color: var(--brand-accessible); flex: 0 0 auto; }
+
+
+/* Compact brand/links/contact rhythm for touch screens, with wrapping contact details. */
+@media (max-width: 560px) {
+  .site-footer { margin-top: 1rem; padding: 1.75rem 0 1.25rem; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 1rem; margin-bottom: 1.5rem; }
+  .footer-grid > div { min-width: 0; }
+  .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .footer-brand__desc { max-width: 100%; }
+  .footer-heading { margin-bottom: 7px; }
+  .footer-list { gap: 1px; }
+  .footer-link { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+  .footer-contact-item { align-items: center; min-height: 44px; gap: 9px; }
+  .footer-contact-item > :last-child { min-width: 0; overflow-wrap: anywhere; }
+  .footer-bottom { padding-top: 1rem; gap: 8px; }
+}
+.footer-bottom .footer-credit { white-space: nowrap; }
+.footer-bottom .footer-credit a {
+  color: #B241FF;
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-bottom .footer-credit a:hover,
+.footer-bottom .footer-credit a:focus-visible {
+  color: #B241FF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-bottom .footer-credit a:focus-visible {
+  outline: 2px solid #B241FF;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (max-width: 560px) {
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+}

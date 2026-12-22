@@ -260,3 +260,64 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep desktop contact info on the left; get to the form immediately on mobile. */
+.contact-grid { grid-template-areas: "info form"; }
+.contact-form-column { grid-area: form; min-width: 0; }
+.contact-info-column { grid-area: info; min-width: 0; }
+@media (max-width: 960px) {
+  .contact-grid { grid-template-areas: "form" "info"; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 760px) {
+  .contact-page-hero .container, .contact-page-section .container { padding-inline: clamp(14px, 4vw, 22px); }
+  .contact-page-hero { padding-top: calc(var(--nav-height) + 1.15rem); padding-bottom: 1.25rem !important; }
+  .contact-page-hero .page-hero__inner { gap: 10px; }
+  .contact-page-hero .eyebrow { font-size: .7rem; letter-spacing: .09em; }
+  .contact-page-hero .page-hero__title { font-size: clamp(1.9rem, 7.4vw, 2.5rem); line-height: 1.18; }
+  .contact-page-hero .section-lead { font-size: .94rem; line-height: 1.65; }
+  .contact-page-section { padding-top: .5rem !important; padding-bottom: 1.6rem; }
+  .contact-page-section .contact-grid { gap: 18px; }
+  .contact-page-section .inquiry-card, .contact-page-section .contact-info-panel {
+    padding: clamp(16px, 4.4vw, 22px); border-radius: var(--radius-lg); min-width: 0;
+  }
+  .contact-form-heading { margin-bottom: 16px !important; }
+  .contact-page-section .inquiry-type-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px;
+    border-radius: 13px; margin-bottom: 16px !important;
+  }
+  .contact-page-section .type-pill {
+    min-width: 0; min-height: 68px; flex-direction: column; gap: 5px;
+    padding: 7px 3px; border-radius: 10px; font-size: .75rem; line-height: 1.24;
+    touch-action: manipulation;
+  }
+  .contact-page-section .type-pill span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .contact-page-section .contact-tab-icon { width: 19px; height: 19px; flex-basis: 19px; }
+  .contact-page-section .type-pill:focus-visible { outline: 2px solid var(--brand-accessible); outline-offset: 2px; }
+  .contact-page-section .form-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .contact-page-section .conditional-fields { gap: 13px; min-width: 0; }
+  .contact-page-section .field { min-width: 0; gap: 6px; }
+  .contact-page-section .field__label { font-size: .84rem; }
+  .contact-page-section .field__control {
+    min-width: 0; max-width: 100%; min-height: 48px; font-size: 16px;
+    padding: 10px 12px; scroll-margin-top: calc(var(--nav-height) + 12px);
+  }
+  .contact-page-section .field__textarea { min-height: 112px; }
+  .contact-page-section .field__error, .contact-page-section .field__hint { overflow-wrap: anywhere; }
+  .contact-page-section .booking-rule-note { padding: 11px 12px; gap: 8px; overflow-wrap: anywhere; }
+  .contact-page-section .contact-form-actions { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 10px !important; }
+  .contact-page-section .inquiry-card .slide-commit { inline-size: 100%; min-height: 48px; align-self: stretch; justify-self: stretch; }
+  .contact-page-section .contact-info-panel { gap: 16px; }
+  .contact-page-section .contact-details-list { gap: 12px; }
+  .contact-page-section .contact-detail-row { gap: 11px; align-items: flex-start; }
+  .contact-page-section .contact-detail-row > div { min-width: 0; }
+  .contact-page-section .contact-detail-row__value { font-size: .94rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .contact-page-section .contact-detail-row__value a { display: inline-flex; align-items: center; min-height: 36px; overflow-wrap: anywhere; max-width: 100%; }
+  .contact-page-section .contact-map-box { min-width: 0; min-height: 0; }
+  .contact-page-section .contact-map-box iframe { height: clamp(240px, 65vw, 300px); }
+  .contact-page-section .inquiry-success { padding: 10px 0; gap: 13px; scroll-margin-top: calc(var(--nav-height) + 12px); }
+  .contact-page-section .inquiry-success h2 { line-height: 1.3; overflow-wrap: anywhere; }
+  .contact-page-section .success-ref { flex-wrap: wrap; justify-content: center; max-width: 100%; padding: 9px 12px; overflow-wrap: anywhere; font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page-section .conditional-fields, .contact-page-section .inquiry-success { animation: none; }
+}

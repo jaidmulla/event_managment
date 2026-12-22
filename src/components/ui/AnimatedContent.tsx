@@ -96,13 +96,15 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
     if (!scroller) scroller = null;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const compactHome = window.matchMedia?.('(max-width: 760px)').matches &&
+      Boolean(el.closest('.home-section, .site-footer, .services-list-hero, .services-list-section, .services-list-cta, .service-detail-hero, .service-detail-info, .service-detail-gallery, .contact-page-hero, .contact-page-section'));
 
     const ctx = gsap.context(() => {
       const targets = stagger > 0 && el.children.length ? Array.from(el.children).filter(child => !child.hasAttribute("data-skip-content-reveal")) : [el];
       const horizontal = direction === 'horizontal';
       const axis = horizontal ? 'x' : 'y';
       const sign = reverse ? -1 : 1;
-      const mask = WIPES[wipe];
+      const mask = compactHome ? '' : WIPES[wipe];
 
       gsap.set(el, { visibility: 'visible' });
 
@@ -113,19 +115,19 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
       }
 
       const from: gsap.TweenVars = {
-        [axis]: distance * sign,
-        scale,
+        [axis]: (compactHome ? Math.min(distance, 18) : distance) * sign,
+        scale: compactHome ? 1 : scale,
         opacity: animateOpacity ? initialOpacity : 1,
       };
       const to: gsap.TweenVars = {
         [axis]: 0,
         scale: 1,
         opacity: 1,
-        duration,
+        duration: compactHome ? Math.min(duration, .48) : duration,
         ease,
       };
 
-      if (blur > 0) {
+      if (blur > 0 && !compactHome) {
         from.filter = `blur(${blur}px)`;
         to.filter = 'blur(0px)';
       }
@@ -146,7 +148,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
         to['--ac-wipe'] = 1;
       }
       if (stagger > 0) {
-        to.stagger = { each: stagger, from: staggerFrom };
+        to.stagger = { each: compactHome ? Math.min(stagger, .035) : stagger, from: staggerFrom };
       }
 
       const settle = () => {

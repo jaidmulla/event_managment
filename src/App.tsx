@@ -8,6 +8,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ADMIN_LOGIN, ADMIN_WORKSPACE } from './lib/adminRoutes';
 const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((page) => ({ default: page.AdminLoginPage })));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then((page) => ({ default: page.AdminLayout })));
 const AdminOverviewPage = lazy(() => import('./pages/admin/AdminOverviewPage').then((page) => ({ default: page.AdminOverviewPage })));
@@ -31,10 +32,10 @@ export const AppRoutes: React.FC = () => (
 
     <Route element={<AuthProvider><Outlet /></AuthProvider>}>
     {/* Admin Authentication */}
-    <Route path="/admin/login" element={<AdminLoginPage />} />
+    <Route path={ADMIN_LOGIN} element={<AdminLoginPage />} />
 
     {/* Protected Admin Workspace */}
-    <Route path="/admin" element={<AdminLayout />}>
+    <Route path={ADMIN_WORKSPACE} element={<AdminLayout />}>
       <Route index element={<AdminOverviewPage />} />
       <Route path="services" element={<AdminServicesPage />} />
       <Route path="events" element={<AdminEventsPage />} />

@@ -52,8 +52,17 @@ export const ContactPage: React.FC = () => {
   const [errors, setErrors] = useState<InquiryValidationErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const submitLock = useRef(false);
+  const successRef = useRef<HTMLDivElement>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRecord, setSubmittedRecord] = useState<InquiryRecord | null>(null);
+
+  useEffect(() => {
+    if (!submittedRecord || !window.matchMedia('(max-width: 760px)').matches) return;
+    const frame = window.requestAnimationFrame(() => {
+      successRef.current?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [submittedRecord]);
 
   // Sync URL preselection (strictly matching ONLY published services/events)
   useEffect(() => {
@@ -124,7 +133,22 @@ export const ContactPage: React.FC = () => {
 
     const validationErrors = validateInquiryForm(payload);
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    if (Object.keys(validationErrors).length > 0) {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        const fieldIds: [keyof InquiryValidationErrors, string][] = [
+          ['fullName', 'inq-name'], ['phone', 'inq-phone'], ['email', 'inq-email'],
+          ['serviceId', 'inq-service'], ['eventOrService', 'inq-booking-target'],
+          ['preferredDate', 'inq-date'], ['preferredTime', 'inq-time'], ['message', 'inq-message'],
+        ];
+        const invalid = fieldIds.find(([key]) => validationErrors[key]);
+        if (invalid) window.requestAnimationFrame(() => {
+          const field = document.getElementById(invalid[1]);
+          field?.scrollIntoView({ block: 'center' });
+          field?.focus({ preventScroll: true });
+        });
+      }
+      return;
+    }
 
     try {
       submitLock.current = true;
@@ -155,7 +179,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <>
-      <section className="page-hero aurora-canvas" style={{ paddingBottom: '2rem' }}>
+      <section className="page-hero aurora-canvas contact-page-hero" style={{ paddingBottom: '2rem' }}>
         <div className="aurora-orb aurora-orb--peach" aria-hidden="true" />
         <div className="aurora-orb aurora-orb--ice" aria-hidden="true" />
         <div className="aurora-orb aurora-orb--lavender" aria-hidden="true" />
@@ -175,91 +199,14 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '1.5rem' }}>
+      <section className="section contact-page-section" style={{ paddingTop: '1.5rem' }}>
         <div className="container container--wide">
           <div className="contact-grid">
-            {/* Floating Contact Information Panel */}
-            <AnimatedContent direction="horizontal" reverse distance={38} duration={0.8}>
-              <GlassPanel radius="xl" className="contact-info-panel">
-                <div>
-                  <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}><FoldText text={"Contact Information"} /></h2>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                    Reach our team directly or visit us by appointment.
-                  </p>
-                </div>
-
-                <div className="contact-details-list">
-                  <div className="contact-detail-row">
-                    <span className="icon-chip icon-chip--sm">
-                      <img className="contact-detail-icon" src="/phone.png" alt="" width={28} height={28} decoding="async" />
-                    </span>
-                    <div>
-                      <div className="contact-detail-row__label">Phone</div>
-                      <div className="contact-detail-row__value">{publicPhoneHref(settings.phone) ? <a href={publicPhoneHref(settings.phone)}>{settings.phone}</a> : settings.phone}</div>
-                    </div>
-                  </div>
-
-                  <div className="contact-detail-row">
-                    <span className="icon-chip icon-chip--sm">
-                      <img className="contact-detail-icon" src="/gmail.png" alt="" width={28} height={28} decoding="async" />
-                    </span>
-                    <div>
-                      <div className="contact-detail-row__label">Email</div>
-                      <div className="contact-detail-row__value"><a href={`mailto:${settings.email}`}>{settings.email}</a></div>
-                    </div>
-                  </div>
-
-                  <div className="contact-detail-row">
-                    <span className="icon-chip icon-chip--sm">
-                      <img className="contact-detail-icon contact-detail-icon--location" src="/Location.png" alt="" width={28} height={28} decoding="async" />
-                    </span>
-                    <div>
-                      <div className="contact-detail-row__label">Address</div>
-                      <div className="contact-detail-row__value">{settings.address}</div>
-                    </div>
-                  </div>
-
-                  <div className="contact-detail-row">
-                    <span className="icon-chip icon-chip--sm">
-                      <img className="contact-detail-icon" src="/Time.png" alt="" width={28} height={28} decoding="async" />
-                    </span>
-                    <div>
-                      <div className="contact-detail-row__label">Hours</div>
-                      <div className="contact-detail-row__value">{settings.businessHours}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="contact-map-box">
-                  {settings.mapEmbedUrl ? (
-                    <iframe
-                      title="Trance Events and Management location map"
-                      src={settings.mapEmbedUrl}
-                      loading="lazy"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <div className="contact-map-placeholder">
-                      <span className="icon-chip icon-chip--sm">
-                        <img className="contact-detail-icon contact-detail-icon--location" src="/Location.png" alt="" width={28} height={28} decoding="async" />
-                      </span>
-                      <strong style={{ color: 'var(--brand-dark)' }}>Map Location</strong>
-                      <span>
-                        Configure the approved Google Maps embed URL inside Admin Settings to display
-                        the interactive map here.
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </GlassPanel>
-            </AnimatedContent>
-
             {/* Frosted White Smart Inquiry Form */}
-            <AnimatedContent direction="horizontal" distance={38} duration={0.8} delay={0.08}>
+            <AnimatedContent className="contact-form-column" direction="horizontal" distance={38} duration={0.8} delay={0.08}>
               <GlassPanel variant="strong" radius="xl" gradientBorder className="inquiry-card">
                 {submittedRecord ? (
-                  <div className="inquiry-success" role="status" aria-live="polite">
+                  <div ref={successRef} className="inquiry-success" role="status" aria-live="polite">
                     <div className="success-badge-circle">
                       <IconCheck size={32} />
                     </div>
@@ -290,7 +237,7 @@ export const ContactPage: React.FC = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
-                    <div style={{ marginBottom: '1.35rem' }}>
+                    <div className="contact-form-heading" style={{ marginBottom: '1.35rem' }}>
                       <h2 style={{ fontSize: '1.45rem', marginBottom: 6 }}><FoldText text={"Send an inquiry"} /></h2>
                       <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
                         Choose your inquiry type below — the relevant fields update automatically.
@@ -316,6 +263,8 @@ export const ContactPage: React.FC = () => {
                           type="button"
                           role="tab"
                           aria-selected={type === opt.id}
+                          id={`inquiry-tab-${opt.id}`}
+                          aria-controls="inquiry-fields"
                           className={`type-pill ${type === opt.id ? 'is-active' : ''}`}
                           onClick={() => {
                             setType(opt.id);
@@ -345,7 +294,7 @@ export const ContactPage: React.FC = () => {
                       />
                     </div>
 
-                    <div className="conditional-fields" key={type}>
+                    <div className="conditional-fields" id="inquiry-fields" role="tabpanel" aria-labelledby={`inquiry-tab-${type}`} key={type}>
                       <div className="form-grid-2">
                         <div className="field">
                           <label className="field__label" htmlFor="inq-name">
@@ -353,6 +302,8 @@ export const ContactPage: React.FC = () => {
                           </label>
                           <input
                             id="inq-name"
+                            autoComplete="name"
+                            aria-invalid={Boolean(errors.fullName)}
                             type="text"
                             className={`field__control ${errors.fullName ? 'field__control--error' : ''}`}
                             placeholder="Your full name"
@@ -368,6 +319,9 @@ export const ContactPage: React.FC = () => {
                           </label>
                           <input
                             id="inq-phone"
+                            autoComplete="tel"
+                            inputMode="tel"
+                            aria-invalid={Boolean(errors.phone)}
                             type="tel"
                             className={`field__control ${errors.phone ? 'field__control--error' : ''}`}
                             placeholder="Your phone number"
@@ -384,6 +338,9 @@ export const ContactPage: React.FC = () => {
                         </label>
                         <input
                           id="inq-email"
+                          autoComplete="email"
+                          inputMode="email"
+                          aria-invalid={Boolean(errors.email)}
                           type="email"
                           className={`field__control ${errors.email ? 'field__control--error' : ''}`}
                           placeholder="you@company.com"
@@ -517,13 +474,13 @@ export const ContactPage: React.FC = () => {
                       </div>
 
                       {submitError && (
-                        <div className="booking-rule-note" style={{ background: '#FEF2F2', borderColor: '#FECACA', color: '#B91C1C' }}>
+                        <div className="booking-rule-note" role="alert" style={{ background: '#FEF2F2', borderColor: '#FECACA', color: '#B91C1C' }}>
                           <IconAlert size={17} />
                           <span>{submitError}</span>
                         </div>
                       )}
 
-                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, paddingTop: 4 }}>
+                      <div className="contact-form-actions" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, paddingTop: 4 }}>
                         <SlideCommit
                           type="submit"
                           disabled={submitting}
@@ -535,6 +492,83 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </form>
                 )}
+              </GlassPanel>
+            </AnimatedContent>
+
+            {/* Floating Contact Information Panel */}
+            <AnimatedContent className="contact-info-column" direction="horizontal" reverse distance={38} duration={0.8}>
+              <GlassPanel radius="xl" className="contact-info-panel">
+                <div>
+                  <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}><FoldText text={"Contact Information"} /></h2>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    Reach our team directly or visit us by appointment.
+                  </p>
+                </div>
+
+                <div className="contact-details-list">
+                  <div className="contact-detail-row">
+                    <span className="icon-chip icon-chip--sm">
+                      <img className="contact-detail-icon" src="/phone.png" alt="" width={28} height={28} decoding="async" />
+                    </span>
+                    <div>
+                      <div className="contact-detail-row__label">Phone</div>
+                      <div className="contact-detail-row__value">{publicPhoneHref(settings.phone) ? <a href={publicPhoneHref(settings.phone)}>{settings.phone}</a> : settings.phone}</div>
+                    </div>
+                  </div>
+
+                  <div className="contact-detail-row">
+                    <span className="icon-chip icon-chip--sm">
+                      <img className="contact-detail-icon" src="/gmail.png" alt="" width={28} height={28} decoding="async" />
+                    </span>
+                    <div>
+                      <div className="contact-detail-row__label">Email</div>
+                      <div className="contact-detail-row__value"><a href={`mailto:${settings.email}`}>{settings.email}</a></div>
+                    </div>
+                  </div>
+
+                  <div className="contact-detail-row">
+                    <span className="icon-chip icon-chip--sm">
+                      <img className="contact-detail-icon contact-detail-icon--location" src="/Location.png" alt="" width={28} height={28} decoding="async" />
+                    </span>
+                    <div>
+                      <div className="contact-detail-row__label">Address</div>
+                      <div className="contact-detail-row__value">{settings.address}</div>
+                    </div>
+                  </div>
+
+                  <div className="contact-detail-row">
+                    <span className="icon-chip icon-chip--sm">
+                      <img className="contact-detail-icon" src="/Time.png" alt="" width={28} height={28} decoding="async" />
+                    </span>
+                    <div>
+                      <div className="contact-detail-row__label">Hours</div>
+                      <div className="contact-detail-row__value">{settings.businessHours}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-map-box">
+                  {settings.mapEmbedUrl ? (
+                    <iframe
+                      title="Trance Events and Management location map"
+                      src={settings.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="contact-map-placeholder">
+                      <span className="icon-chip icon-chip--sm">
+                        <img className="contact-detail-icon contact-detail-icon--location" src="/Location.png" alt="" width={28} height={28} decoding="async" />
+                      </span>
+                      <strong style={{ color: 'var(--brand-dark)' }}>Map Location</strong>
+                      <span>
+                        Configure the approved Google Maps embed URL inside Admin Settings to display
+                        the interactive map here.
+                      </span>
+                    </div>
+                  )}
+                </div>
               </GlassPanel>
             </AnimatedContent>
           </div>

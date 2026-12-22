@@ -1,3 +1,4 @@
+import { ADMIN_WORKSPACE } from '../../lib/adminRoutes';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
@@ -79,9 +80,9 @@ export const AdminOverviewPage: React.FC = () => {
       </div>
 
       <div className="admin-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div className="admin-card-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
           <h2 style={{ fontSize: '1.05rem' }}>Recent Inquiries</h2>
-          <Link to="/admin/inquiries/booking" className="btn btn--ghost btn--sm">
+          <Link to={`${ADMIN_WORKSPACE}/inquiries/booking`} className="btn btn--ghost btn--sm">
             <span>Open Booking Queue</span>
             <IconArrowRight size={14} />
           </Link>
@@ -94,29 +95,29 @@ export const AdminOverviewPage: React.FC = () => {
           </p>
         ) : (
           <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Reference</th>
-                  <th>Type</th>
-                  <th>Customer</th>
-                  <th>Status</th>
-                  <th>Email</th>
-                  <th>Action</th>
+            <table className="admin-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Reference</th>
+                  <th scope="col" role="columnheader">Type</th>
+                  <th scope="col" role="columnheader">Customer</th>
+                  <th scope="col" role="columnheader">Status</th>
+                  <th scope="col" role="columnheader">Email</th>
+                  <th scope="col" role="columnheader">Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {inquiries.slice(0, 6).map((inq) => (
-                  <tr key={inq.id}>
-                    <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inq.referenceId}</td>
-                    <td style={{ textTransform: 'capitalize' }}>{inq.type}</td>
-                    <td>{inq.fullName}</td>
-                    <td>
+                  <tr role="row" key={inq.id}>
+                    <td role="cell" data-label="Reference" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inq.referenceId}</td>
+                    <td role="cell" data-label="Type" style={{ textTransform: 'capitalize' }}>{inq.type}</td>
+                    <td role="cell" data-label="Customer">{inq.fullName}</td>
+                    <td role="cell" data-label="Status">
                       <span className={`badge ${statusBadgeClass(inq.status)}`}>
                         {formatInquiryStatusLabel(inq.status)}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Email">
                       <span
                         className={`badge ${
                           inq.emailStatus === 'sent'
@@ -129,9 +130,9 @@ export const AdminOverviewPage: React.FC = () => {
                         {inq.emailStatus}
                       </span>
                     </td>
-                    <td>
+                    <td role="cell" data-label="Action">
                       <Link
-                        to={`/admin/inquiries/${inq.type}`}
+                        to={`${ADMIN_WORKSPACE}/inquiries/${inq.type}`}
                         style={{ color: 'var(--brand-accessible)', fontWeight: 600 }}
                       >
                         Open
@@ -147,19 +148,19 @@ export const AdminOverviewPage: React.FC = () => {
 
       <div className="admin-card">
         <h2 style={{ fontSize: '1.05rem', marginBottom: 14 }}>Content Shortcuts</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link to="/admin/services" className="btn btn--glass btn--sm">
+        <div className="admin-shortcuts" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <Link to={`${ADMIN_WORKSPACE}/services`} className="btn btn--glass btn--sm">
             <ServiceIcon iconKey="consultancy" size={16} />
             <span>Manage Services</span>
           </Link>
-          <Link to="/admin/events" className="btn btn--glass btn--sm">
+          <Link to={`${ADMIN_WORKSPACE}/events`} className="btn btn--glass btn--sm">
             <IconCalendar size={16} />
             <span>Manage Events</span>
           </Link>
-          <Link to="/admin/banners" className="btn btn--glass btn--sm">
+          <Link to={`${ADMIN_WORKSPACE}/banners`} className="btn btn--glass btn--sm">
             <span>Manage Hero Banners</span>
           </Link>
-          <Link to="/admin/inquiries/booking" className="btn btn--primary btn--sm">
+          <Link to={`${ADMIN_WORKSPACE}/inquiries/booking`} className="btn btn--primary btn--sm">
             <span>Review Bookings</span>
           </Link>
         </div>

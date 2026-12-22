@@ -75,10 +75,11 @@ export const Footer: React.FC = () => {
           <span>
             © {year} {settings.companyName}. All rights reserved.
           </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
-            <span></span>
-            <Link to="/admin/login">Admin Workspace</Link>
-          </div>
+          <span className="footer-credit">
+            Developed by{' '}
+            <a href="https://www.nexvoratechindia.com" target="_blank" rel="noopener noreferrer">NexvoraTechIndia</a>
+          </span>
+
         </div>
       </div>
     </footer>

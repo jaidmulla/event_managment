@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ADMIN_WORKSPACE, hasAdminEntryState } from '../../lib/adminRoutes';
 import { useAuth } from '../../context/AuthContext';
 import { isLocalPreviewAllowed } from '../../lib/firebase';
 import { TRANCE_LOGO_URL } from '../../lib/mediaAssets';
@@ -8,8 +9,9 @@ import SpecularButton from '../../components/ui/SpecularButton';
 import { IconAlert, IconArrowLeft, IconShield } from '../../components/icons/BrandIcons';
 
 export const AdminLoginPage: React.FC = () => {
-  const { user, signIn, isFirebaseConfigured } = useAuth();
+  const { user, loading, signIn, isFirebaseConfigured } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const previewAllowed = isLocalPreviewAllowed();
 
   const [email, setEmail] = useState('');
@@ -17,9 +19,10 @@ export const AdminLoginPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (user) {
-    return <Navigate to="/admin" replace />;
-  }
+  // The gesture controls discoverability only; Firebase still authenticates the user.
+  if (!hasAdminEntryState(location.state)) return <Navigate to="/" replace />;
+  if (loading) return <main role="status" className="container" style={{ paddingBlock: '2rem' }}>Loading workspace.</main>;
+  if (user) return <Navigate to={ADMIN_WORKSPACE} replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +30,7 @@ export const AdminLoginPage: React.FC = () => {
     try {
       setSubmitting(true);
       await signIn(email, password);
-      navigate('/admin', { replace: true });
+      navigate(ADMIN_WORKSPACE, { replace: true });
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Unable to sign in. Please check your credentials.'
@@ -39,7 +42,7 @@ export const AdminLoginPage: React.FC = () => {
 
   return (
     <div
-      className="aurora-canvas"
+      className="aurora-canvas admin-login-shell"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -52,9 +55,9 @@ export const AdminLoginPage: React.FC = () => {
       <div className="aurora-orb aurora-orb--peach" aria-hidden="true" />
       <div className="aurora-orb aurora-orb--ice" aria-hidden="true" />
 
-      <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 440 }}>
+      <div className="admin-login-panel" style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 440 }}>
         <Link
-          to="/"
+          to="/" replace
           className="btn btn--ghost btn--sm"
           style={{ marginBottom: 16, paddingLeft: 4 }}
         >
@@ -62,7 +65,7 @@ export const AdminLoginPage: React.FC = () => {
           <span>Back to Website</span>
         </Link>
 
-        <GlassPanel variant="strong" radius="xl" style={{ padding: '32px 28px' }}>
+        <GlassPanel variant="strong" radius="xl" className="admin-login-card" style={{ padding: '32px 28px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
             <img
               src={TRANCE_LOGO_URL}
@@ -95,6 +98,8 @@ export const AdminLoginPage: React.FC = () => {
               </label>
               <input
                 id="admin-email"
+                autoComplete="username"
+                inputMode="email"
                 type="email"
                 required
                 className="field__control"
@@ -110,6 +115,7 @@ export const AdminLoginPage: React.FC = () => {
               </label>
               <input
                 id="admin-password"
+                autoComplete="current-password"
                 type="password"
                 required
                 className="field__control"

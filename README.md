@@ -21,6 +21,9 @@ A responsive corporate website and protected admin workspace built for **Trance 
 - `npm test` — Run Vitest unit & component tests
 - `npm run build` — Build production bundle
 
+## Admin entry
+- Click the public navbar logo five times in succession to open the workspace sign-in. The old /admin routes are not supported. The gesture is a discoverability feature, not a security boundary; Firebase Auth and Firestore admin rules remain required.
+
 ## Contact & inquiry emails
 - Public phone/email and separate FormSubmit notification recipient are editable in Admin Settings.
 - General, service and booking forms save a record first and post a table-format notification to the FormSubmit AJAX endpoint. Recipient activation and actual inbox delivery must be verified before launch. FormSubmit may retain submitted data for 30 days; disclose this in the production privacy policy.

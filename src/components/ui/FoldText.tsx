@@ -33,6 +33,8 @@ export default function FoldText({
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     const mobile = window.matchMedia('(max-width: 640px)');
+    const compactHome = () => window.matchMedia('(max-width: 760px)').matches &&
+      Boolean(root.closest('.home-section, .site-footer, .services-list-hero, .services-list-section, .services-list-cta, .service-detail-hero, .service-detail-info, .service-detail-gallery, .contact-page-hero, .contact-page-section'));
     let observer: IntersectionObserver | undefined;
     let intro: gsap.core.Tween | undefined;
     let entered = false;
@@ -47,13 +49,17 @@ export default function FoldText({
     const play = () => {
       if (entered || preference.matches) return;
       entered = true;
+      // Keep the same paper fold on phones, with a shorter stagger for long headings.
+      const compact = compactHome();
+      const foldDuration = duration ?? (compact ? 0.64 : mobile.matches ? 0.9 : 1.0);
+      const foldStagger = stagger ?? (compact ? Math.min(0.024, 0.34 / Math.max(1, pieces.length - 1)) : mobile.matches ? 0.032 : trigger === 'mount' ? 0.052 : 0.038);
       intro = gsap.fromTo(
         pieces,
         { rotationX: -foldAngle, opacity: 0, '--fold-crease': creaseShading },
         {
           rotationX: 0, opacity: 1, '--fold-crease': 0,
-          ease, duration: duration ?? (mobile.matches ? 0.9 : 1.0), delay,
-          stagger: stagger ?? (mobile.matches ? 0.032 : trigger === 'mount' ? 0.052 : 0.038),
+          ease, duration: foldDuration, delay,
+          stagger: foldStagger,
           onComplete: () => {
             gsap.set(pieces, { clearProps: 'transform,opacity,--fold-crease' });
             unfolded = true;
