@@ -436,12 +436,20 @@
   .detail-hero-intro { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; align-items: center; }
   .detail-hero-intro .icon-chip { width: 48px; height: 48px; }
   .detail-hero-intro .dynamic-service-icon__png { max-width: 34px; max-height: 34px; }
-  .detail-hero-intro .service-page-heading { font-size: clamp(1.65rem, 6.2vw, 2.35rem); line-height: 1.3; overflow-wrap: anywhere; }
+  /* Playwrite has long ascenders/descenders; reserve space for the script ink. */
+  .detail-hero-intro .service-page-heading {
+    font-size: clamp(1.65rem, 6.2vw, 2.35rem);
+    line-height: 1.9; padding-block: .08em .35em; min-width: 0; overflow-wrap: anywhere;
+  }
+  .detail-hero-intro .detail-hero-tagline { margin-top: 4px; }
   .detail-hero-tagline { grid-column: 1 / -1; font-size: .96rem; line-height: 1.55; overflow-wrap: anywhere; }
   .service-detail-hero .detail-hero-media { aspect-ratio: 16 / 10; border-radius: var(--radius-lg); box-shadow: 0 12px 30px #1f325116; }
   .detail-hero-body { gap: 13px; }
   .service-detail-hero .section-lead, .service-detail-info .section-lead { font-size: .94rem; line-height: 1.65; overflow-wrap: anywhere; }
-  .detail-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 9px; }
+  .detail-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; gap: 8px; }
+  .detail-hero-actions .slide-commit { padding-inline: 39px 6px; font-size: clamp(.71rem, 2.9vw, .79rem); line-height: 1.2; }
+  .detail-hero-actions .slide-commit__thumb { inset-block: 7px; width: 32px; }
+  .detail-hero-actions .slide-commit__label { overflow-wrap: normal; }
   .service-detail-hero .slide-commit, .service-detail-info .slide-commit { inline-size: 100%; min-height: 48px; align-self: stretch; justify-self: stretch; }
   .service-detail-info { padding-block: 1.5rem; }
   .service-detail-info .detail-info-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
