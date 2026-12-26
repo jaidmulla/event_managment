@@ -4,6 +4,7 @@ import type { CompressedImageResult } from '../../lib/imageCompressor';
 import { readServiceGif } from '../../lib/serviceGif';
 import { compressImageToBase64 } from '../../lib/imageCompressor';
 import { deleteService, saveMediaDocument, saveService } from '../../lib/repository';
+import { SERVICE_VIDEO_PRESETS, isSafeServiceVideoUrl, resolveServiceVideoUrl } from '../../lib/serviceVideo';
 import { slugify } from '../../lib/validation';
 import {
   IconAlert,
@@ -57,8 +58,8 @@ export const AdminServicesPage: React.FC = () => {
 
   const openEditor = (svc?: ServiceItem) => {
     const target = svc
-      ? { ...svc }
-      : { ...EMPTY_SERVICE, displayOrder: allServices.length + 1 };
+      ? { ...svc, coverVideoUrl: resolveServiceVideoUrl(svc) }
+      : { ...EMPTY_SERVICE, coverVideoUrl: '', displayOrder: allServices.length + 1 };
     setEditing(target);
     setPendingGif(null);
     setHighlightsText(target.highlights.join('\n'));
@@ -111,12 +112,18 @@ export const AdminServicesPage: React.FC = () => {
       setError('Service title is required.');
       return;
     }
+    const videoUrl = (editing.coverVideoUrl ?? '').trim();
+    if (videoUrl && !isSafeServiceVideoUrl(videoUrl)) {
+      setError('Cover video must be a local path like /Gifts.mp4 or a direct https:// .mp4/.webm URL.');
+      return;
+    }
     try {
       setSaving(true);
       setError(null);
       await saveService({
         ...editing,
         slug: editing.slug.trim() || slugify(editing.title),
+        coverVideoUrl: videoUrl,
         highlights: highlightsText.split('\n').map((l) => l.trim()).filter(Boolean),
         deliverables: deliverablesText.split('\n').map((l) => l.trim()).filter(Boolean),
       }, pendingGif ?? undefined);
@@ -399,6 +406,67 @@ export const AdminServicesPage: React.FC = () => {
                   <span>{uploading ? 'Compressing & saving…' : 'Upload New Image'}</span>
                   <input type="file" accept="image/*" hidden onChange={handleUploadImage} disabled={uploading || gifReading || saving} />
                 </label>
+              </div>
+
+              <div className="field">
+                <label className="field__label" htmlFor="adminservices-video-preset">Cover video (optional, dynamic)</label>
+                <select
+                  id="adminservices-video-preset"
+                  className="field__control"
+                  value={
+                    SERVICE_VIDEO_PRESETS.some((p) => p.value === (editing.coverVideoUrl ?? ''))
+                      ? (editing.coverVideoUrl ?? '')
+                      : '__custom__'
+                  }
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val !== '__custom__') {
+                      setEditing({ ...editing, coverVideoUrl: val });
+                    }
+                  }}
+                >
+                  {SERVICE_VIDEO_PRESETS.map((preset) => (
+                    <option key={preset.label} value={preset.value}>
+                      {preset.label}
+                    </option>
+                  ))}
+                  {!SERVICE_VIDEO_PRESETS.some((p) => p.value === (editing.coverVideoUrl ?? '')) && (
+                    <option value="__custom__">Custom URL</option>
+                  )}
+                </select>
+                <input
+                  id="adminservices-video-url"
+                  type="text"
+                  className="field__control"
+                  placeholder="/Gifts.mp4 or https://.../video.mp4"
+                  value={editing.coverVideoUrl ?? ''}
+                  onChange={(e) => setEditing({ ...editing, coverVideoUrl: e.target.value })}
+                />
+                <small style={{ color: 'var(--text-muted)' }}>
+                  Uses static files in <code>public/</code> (or direct https:// .mp4/.webm URL) — no Firebase Storage used. Leave blank to show the cover image only.
+                </small>
+                {(editing.coverVideoUrl ?? '').trim() && isSafeServiceVideoUrl(editing.coverVideoUrl ?? '') && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
+                    <video
+                      key={editing.coverVideoUrl}
+                      src={(editing.coverVideoUrl ?? '').trim()}
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                      style={{ width: '100%', maxHeight: 170, background: '#1C2128', border: '1px solid var(--border-silver)' }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--sm"
+                      style={{ width: 'fit-content' }}
+                      onClick={() => setEditing({ ...editing, coverVideoUrl: '' })}
+                    >
+                      Remove Video
+                    </button>
+                  </div>
+                )}
               </div>
 
               {error && <div className="field__error">{error}</div>}

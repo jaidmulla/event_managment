@@ -6,5 +6,5 @@ const badgeImages = {
 } as const;
 
 export function SectionBadgeIcon({ section }: { section: keyof typeof badgeImages }) {
-  return <img className="eyebrow-icon section-badge-icon" src={badgeImages[section]} alt="" aria-hidden="true" width={20} height={20} decoding="async" />;
+  return <img className="eyebrow-icon section-badge-icon" src={badgeImages[section]} alt="" aria-hidden="true" width={22} height={22} decoding="async" />;
 }

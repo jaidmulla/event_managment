@@ -15,6 +15,8 @@ import {
 } from '../components/icons/BrandIcons';
 import { DynamicServiceIcon } from '../components/icons/DynamicServiceIcon';
 import { SectionBadgeIcon } from '../components/icons/SectionBadgeIcon';
+import { ServiceCoverVideo } from '../components/ui/ServiceCoverVideo';
+import { resolveServiceVideoUrl } from '../lib/serviceVideo';
 import type { ServiceIconKey } from '../types/models';
 import './ServicesPage.css';
 
@@ -89,9 +91,12 @@ export const ServiceDetailPage: React.FC = () => {
 
             <AnimatedContent className="detail-hero-visual" trigger="mount" wipe="right" distance={36} scale={0.97} duration={0.88}>
               <div className="detail-hero-media">
-                <img
-                  src={resolveImage(service.coverMediaId, service.coverFallbackKey)}
-                  alt={service.title} decoding="async"
+                <ServiceCoverVideo
+                  posterSrc={resolveImage(service.coverMediaId, service.coverFallbackKey)}
+                  videoSrc={resolveServiceVideoUrl(service)}
+                  alt={service.title}
+                  eager
+                  halftoneOverlay
                 />
               </div>
             </AnimatedContent>

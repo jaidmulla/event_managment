@@ -42,12 +42,34 @@ export const AdminSettingsPage: React.FC = () => {
             />
           </div>
           <div className="field">
+            <label className="field__label" htmlFor="adminsettings-tagline">Brand tagline</label>
+            <input id="adminsettings-tagline"
+              type="text"
+              className="field__control"
+              placeholder="You Dream It, We Do It."
+              value={form.tagline ?? ''}
+              onChange={(e) => setForm({ ...form, tagline: e.target.value })}
+            />
+          </div>
+        </div>
+
+        <div className="form-grid-2">
+          <div className="field">
             <label className="field__label" htmlFor="adminsettings-business-phone">Business phone</label>
             <input id="adminsettings-business-phone"
               type="text"
               className="field__control"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
+            />
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="adminsettings-business-hours">Business hours</label>
+            <input id="adminsettings-business-hours"
+              type="text"
+              className="field__control"
+              value={form.businessHours}
+              onChange={(e) => setForm({ ...form, businessHours: e.target.value })}
             />
           </div>
         </div>
@@ -84,26 +106,15 @@ export const AdminSettingsPage: React.FC = () => {
           />
         </div>
 
-        <div className="form-grid-2">
-          <div className="field">
-            <label className="field__label" htmlFor="adminsettings-business-hours">Business hours</label>
-            <input id="adminsettings-business-hours"
-              type="text"
-              className="field__control"
-              value={form.businessHours}
-              onChange={(e) => setForm({ ...form, businessHours: e.target.value })}
-            />
-          </div>
-          <div className="field">
-            <label className="field__label" htmlFor="adminsettings-google-maps-embed-url">Google Maps embed URL</label>
-            <input id="adminsettings-google-maps-embed-url"
-              type="url"
-              className="field__control"
-              placeholder="https://www.google.com/maps/embed?..."
-              value={form.mapEmbedUrl}
-              onChange={(e) => setForm({ ...form, mapEmbedUrl: e.target.value })}
-            />
-          </div>
+        <div className="field">
+          <label className="field__label" htmlFor="adminsettings-google-maps-embed-url">Google Maps embed URL</label>
+          <input id="adminsettings-google-maps-embed-url"
+            type="url"
+            className="field__control"
+            placeholder="https://www.google.com/maps/embed?..."
+            value={form.mapEmbedUrl}
+            onChange={(e) => setForm({ ...form, mapEmbedUrl: e.target.value })}
+          />
         </div>
       </div>
 

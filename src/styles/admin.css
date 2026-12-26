@@ -39,9 +39,9 @@
 }
 
 .admin-sidebar__logo {
-  height: 38px;
+  height: 52px;
   width: auto;
-  border-radius: 7px;
+  border-radius: 0;
 }
 
 .admin-sidebar__section-label {

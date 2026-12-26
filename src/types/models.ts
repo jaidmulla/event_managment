@@ -42,6 +42,7 @@ export interface ServiceItem {
   iconMediaId?: string; // Optional animated GIF in /media; empty string restores the built-in icon.
   coverMediaId?: string;
   coverFallbackKey?: string;
+  coverVideoUrl?: string; // Optional safe local (/Gifts.mp4) or https:// direct .mp4/.webm URL; empty string disables video.
   galleryMediaIds: string[];
   galleryFallbackKeys: string[];
   visibility: 'published' | 'hidden';
@@ -116,6 +117,7 @@ export interface CoreValueItem {
 
 export interface SiteSettings {
   companyName: string;
+  tagline?: string;
   phone: string;
   email: string;
   address: string;

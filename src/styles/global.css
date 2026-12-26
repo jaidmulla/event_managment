@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trance Fresh Glass — Base, Typography, Buttons, Forms & Layout Utilities
+   Trance Events & Management — Base, Editorial Typography, Buttons & Forms
    ========================================================================== */
 
 *,
@@ -10,6 +10,7 @@
 
 html {
   font-family: var(--font-sans);
+  font-size: 100%;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -18,15 +19,21 @@ html {
   overflow-x: clip;
 }
 
+/* Match the balanced 110% browser-zoom visual density at 100% zoom on desktop */
+@media (min-width: 921px) {
+  html {
+    font-size: 110%;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--text-secondary);
-  background: var(--ambient-gradient);
-  background-attachment: fixed;
+  background: #FFFFFF;
   min-height: 100vh;
   overflow-x: clip;
 }
@@ -59,9 +66,10 @@ h5,
 h6 {
   margin: 0;
   color: var(--text-primary);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
 }
 
 p {
@@ -88,18 +96,19 @@ p {
   padding: 12px 18px;
   background: var(--brand-dark);
   color: var(--text-inverse);
-  border-radius: var(--radius-xs);
-  font-weight: 600;
-  font-size: 0.875rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .skip-link:focus {
   top: 16px;
 }
 
-/* Focus visible ring for accessibility */
 :focus-visible {
-  outline: 2.5px solid var(--brand-primary);
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
@@ -108,7 +117,7 @@ p {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-inline: clamp(1.125rem, 3vw, 2rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 .container--wide {
@@ -120,11 +129,21 @@ p {
   padding-block: var(--section-py);
 }
 
+/* Signature EMPL Horizontal Accent Bar above Section Headings */
+.empl-bar {
+  display: block;
+  width: 50px;
+  height: 8px;
+  background: var(--brand-primary);
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
+  gap: 10px;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -132,106 +151,129 @@ p {
 }
 
 .eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand-gradient);
-  box-shadow: 0 0 0 4px rgba(240, 120, 22, 0.14);
+  width: 18px;
+  height: 4px;
+  border-radius: 0;
+  background: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 .section-heading {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.8vw, 4.75rem);
+  font-weight: 300;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  letter-spacing: 0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.section-heading--light {
+  color: #FFFFFF;
 }
 
 .section-lead {
-  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.02rem);
   font-weight: 400;
   color: var(--text-secondary);
-  line-height: 1.72;
-  max-width: 62ch;
+  line-height: 1.65;
+  max-width: 60ch;
 }
 
 .text-gradient-orange {
-  background: linear-gradient(135deg, #D95E04 0%, #F07816 55%, #FF964A 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--brand-primary);
 }
 
-/* Buttons */
+/* Sharp Rectangular Editorial Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 24px;
-  border-radius: var(--radius-pill);
+  padding: 13px 26px;
+  border-radius: 0;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   cursor: pointer;
   border: 1px solid transparent;
   transition:
-    transform 0.3s var(--ease-out-expo),
-    box-shadow 0.3s var(--ease-out-expo),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.25s ease;
   white-space: nowrap;
 }
 
 .btn--sm {
   padding: 10px 18px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .btn--lg {
-  padding: 16px 30px;
-  font-size: 0.96rem;
+  padding: 15px 32px;
+  font-size: 0.95rem;
 }
 
 .btn--primary {
-  background: var(--brand-gradient-rich);
+  background: var(--brand-primary);
   color: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(240, 120, 22, 0.28);
+  border-color: var(--brand-primary);
 }
 
 .btn--primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(240, 120, 22, 0.36);
+  background: var(--brand-charcoal);
+  border-color: var(--brand-charcoal);
+  color: #FFFFFF;
 }
 
-.btn--primary:active:not(:disabled) {
-  transform: translateY(0);
+.btn--dark {
+  background: var(--brand-charcoal);
+  color: #FFFFFF;
+  border-color: var(--brand-charcoal);
+}
+
+.btn--dark:hover:not(:disabled) {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
 }
 
 .btn--glass {
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--text-primary);
-  border-color: rgba(221, 229, 237, 0.95);
-  box-shadow: 0 6px 20px rgba(31, 50, 81, 0.06);
+  background: transparent;
+  color: var(--brand-charcoal);
+  border-color: var(--brand-charcoal);
 }
 
 .btn--glass:hover:not(:disabled) {
+  background: var(--brand-charcoal);
+  border-color: var(--brand-charcoal);
+  color: #FFFFFF;
+}
+
+.btn--ghost-light {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.btn--ghost-light:hover:not(:disabled) {
   background: #FFFFFF;
-  border-color: rgba(240, 120, 22, 0.4);
-  color: var(--brand-accessible);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(31, 50, 81, 0.09);
+  color: var(--brand-charcoal);
+  border-color: #FFFFFF;
 }
 
 .btn--ghost {
   background: transparent;
   color: var(--brand-accessible);
-  padding-inline: 12px;
+  padding-inline: 10px;
 }
 
 .btn--ghost:hover:not(:disabled) {
-  background: rgba(255, 240, 227, 0.72);
+  color: var(--brand-charcoal);
+  background: #F4F5F7;
 }
 
 .btn--danger {
@@ -245,7 +287,7 @@ p {
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -257,7 +299,7 @@ p {
   transform: translateX(4px);
 }
 
-/* Form Elements */
+/* Form Elements — Crisp Sharp Corporate Inputs */
 .field {
   display: flex;
   flex-direction: column;
@@ -265,61 +307,57 @@ p {
 }
 
 .field__label {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .field__required {
-  color: var(--brand-accessible);
+  color: var(--brand-primary);
   margin-left: 3px;
 }
 
 .field__control {
   width: 100%;
-  padding: 12px 15px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-silver);
-  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 1px solid #CFD4DC;
+  background: #FFFFFF;
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 400;
   line-height: 1.45;
-  transition:
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    background-color 0.22s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .field__control::placeholder {
-  color: #94A3B8;
+  color: #8E96A3;
 }
 
 .field__control:hover {
-  border-color: #C4D0DC;
+  border-color: #9CA4B0;
 }
 
 .field__control:focus {
   outline: none;
   border-color: var(--brand-primary);
   background: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(240, 120, 22, 0.14);
 }
 
 .field__control--error {
   border-color: #DC2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
 .field__textarea {
-  min-height: 118px;
+  min-height: 120px;
   resize: vertical;
 }
 
 .field__error {
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #B91C1C;
 }
 
@@ -328,29 +366,31 @@ p {
   color: var(--text-muted);
 }
 
-/* Badges & Status Pills */
+/* Badges & Tag Labels — Sharp Rectangular Style */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  font-size: 0.74rem;
-  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
 }
 
 .badge--orange {
-  background: var(--brand-soft-orange);
-  color: var(--brand-accessible);
-  border: 1px solid rgba(240, 120, 22, 0.2);
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--brand-primary);
 }
 
 .badge--navy {
-  background: #EDF2F7;
-  color: var(--brand-dark);
-  border: 1px solid var(--border-silver);
+  background: var(--brand-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--brand-dark);
 }
 
 .badge--green {
@@ -383,38 +423,37 @@ p {
   border: 1px solid #CBD5E1;
 }
 
-/* Icon bubble */
+/* Icon Container — Crisp Circular Badge */
 .icon-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 240, 227, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
-  border: 1px solid rgba(255, 184, 140, 0.45);
+  border-radius: 50%;
+  background: var(--brand-soft-orange);
+  border: 1px solid rgba(240, 120, 22, 0.25);
   color: var(--brand-primary);
-  box-shadow: 0 6px 18px rgba(240, 120, 22, 0.1);
   flex-shrink: 0;
-  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .icon-chip--sm {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
 }
 
 .icon-chip--lg {
   width: 58px;
   height: 58px;
-  border-radius: 16px;
+  border-radius: 50%;
 }
 
 .eyebrow-icon { flex: 0 0 auto; }
 .section-badge-icon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   flex-shrink: 0;
 }

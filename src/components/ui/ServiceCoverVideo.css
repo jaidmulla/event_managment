@@ -1,0 +1,55 @@
+.service-cover-media {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1C2128;
+}
+
+.service-cover-media__img,
+.service-cover-media__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-cover-media__video {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.service-cover-media__video.is-ready {
+  opacity: 1;
+}
+
+/* Signature EMPL dark scrim + halftone dot-matrix texture matching the home banner */
+.service-cover-media__grade,
+.service-cover-media__halftone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.service-cover-media__grade {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(16, 20, 26, 0.28) 0%, rgba(16, 20, 26, 0.14) 45%, rgba(16, 20, 26, 0.36) 100%),
+    linear-gradient(90deg, rgba(18, 22, 28, 0.22) 0%, transparent 100%);
+}
+
+.service-cover-media__halftone {
+  z-index: 3;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.34) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-cover-media__video {
+    display: none;
+  }
+}

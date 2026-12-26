@@ -70,7 +70,7 @@ export const AdminLoginPage: React.FC = () => {
             <img
               src={TRANCE_LOGO_URL}
               alt="Trance Events and Management"
-              style={{ height: 42, width: 'auto', borderRadius: 7, alignSelf: 'flex-start' }}
+              style={{ height: 64, width: 'auto', borderRadius: 0, alignSelf: 'flex-start' }}
             />
             <span className="badge badge--orange" style={{ width: 'fit-content', marginTop: 4 }}>
               <IconShield size={14} />

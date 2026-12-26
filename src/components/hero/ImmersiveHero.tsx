@@ -3,228 +3,364 @@ import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { resolveFallbackImage } from '../../lib/mediaAssets';
-import { IconArrowRight } from '../icons/BrandIcons';
+import { useData } from '../../context/DataContext';
+import { SEED_SETTINGS } from '../../lib/seedData';
 import { InquiryIcon } from '../icons/InquiryIcon';
-import { isInquiryCta } from '../../lib/inquiryCta';
-import FoldText from '../ui/FoldText';
-import { chapterAt, heroImage, heroSequence, resolveHeroLink } from './heroSequenceConfig';
+import { heroSequence, resolveHeroLink } from './heroSequenceConfig';
 import './ImmersiveHero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const clamp = (n: number) => Math.max(0, Math.min(1, n));
-const ease = (n: number) => n * n * (3 - 2 * n);
-const FALLBACK = resolveFallbackImage('hero-summit');
-const FIRST = heroImage(heroSequence[0].file);
-const total = heroSequence.length;
+const VIDEO_SRC = '/Trance-Showreel-HD.mp4';
+const POSTER_FALLBACK = resolveFallbackImage('hero-summit');
+const HERO = heroSequence[0];
 
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+/**
+ * Always-Alive Auto-Play + Pinned Scroll-Scrubbed Hero Banner:
+ * 1. On landing, Trance-Showreel-HD.mp4 immediately AUTO-PLAYS (muted, looping).
+ * 2. While actively scrolling inside the pinned hero, playback scrubs smoothly
+ *    forward (scroll down) or backward (scroll up).
+ * 3. When scrolling pauses inside the hero (~220ms idle), playback seamlessly
+ *    RESUMES right from the current frame so the video never looks frozen.
+ * 4. Once the pinned hero scroll range completes, the hero unpins cleanly into
+ *    the next section (Who We Are).
+ */
 export function ImmersiveHero({ publishedSlugs }: { publishedSlugs: readonly string[] }) {
-  const stage = useRef<HTMLElement>(null);
-  const layers = useRef<Array<HTMLImageElement | null>>([]);
-  const panel = useRef<HTMLDivElement>(null);
-  const trigger = useRef<ScrollTrigger | null>(null);
-  const [active, setActive] = useState(0);
+  const { settings } = useData();
+  const tagline = settings.tagline?.trim() || SEED_SETTINGS.tagline;
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [readyDuration, setReadyDuration] = useState<number>(0);
 
-  // The poster is in the initial HTML. Fetch nearby chapters first, then progressively fill the rest.
+  // Capture duration once video metadata arrives so scroll scrub distance matches the showreel.
   useEffect(() => {
-    let timer = 0;
-    const queue = (start: number) => {
-      if (document.hidden) return;
-      const current = layers.current[start];
-      if (current && !current.hasAttribute('src')) current.src = heroImage(heroSequence[start].file);
-      if (start + 1 < total) timer = window.setTimeout(() => queue(start + 1), 310);
+    const video = videoRef.current;
+    if (!video || videoFailed) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const handleMetadata = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0.25) {
+        setReadyDuration(video.duration);
+      }
     };
-    const start = () => {
-      window.clearTimeout(timer);
-      if (!document.hidden) timer = window.setTimeout(() => queue(1), 160);
-    };
-    const poster = layers.current[0];
-    if (poster?.complete) start();
-    else poster?.addEventListener('load', start, { once: true });
-    document.addEventListener('visibilitychange', start);
+
+    if (video.readyState >= 1) handleMetadata();
+    video.addEventListener('loadedmetadata', handleMetadata);
     return () => {
-      window.clearTimeout(timer);
-      poster?.removeEventListener('load', start);
-      document.removeEventListener('visibilitychange', start);
+      video.removeEventListener('loadedmetadata', handleMetadata);
     };
-  }, []);
+  }, [videoFailed]);
 
-  useEffect(() => {
-    for (const index of [active, active + 1, active - 1]) {
-      const img = layers.current[index];
-      if (img && !img.hasAttribute('src')) img.src = heroImage(heroSequence[index].file);
-    }
-  }, [active]);
-
+  // Auto-play on load -> hand off seamlessly to pinned scroll scrubbing on scroll.
   useLayoutEffect(() => {
-    const node = stage.current;
-    if (!node || !window.matchMedia) return;
-    const media = gsap.matchMedia(node);
-    media.add({
-      desktop: '(min-width: 1024px)',
-      tablet: '(min-width: 761px) and (max-width: 1023px)',
-      phone: '(max-width: 760px)',
-      reduced: '(prefers-reduced-motion: reduce)',
-      shortLandscape: '(max-height: 500px) and (orientation: landscape)',
-    }, ({ conditions }) => {
-      if (!conditions || conditions.reduced || conditions.shortLandscape || !node.getBoundingClientRect().height) return;
-      const clock = { position: 0 };
-      const multiplier = conditions.desktop ? 6 : conditions.tablet ? 3.15 : 2.1;
-      const visuals = layers.current.slice();
-      let last = -1;
-      let prevCurrent = -1;
-      let prevUpcoming = -1;
-      let prevFallback = -1;
-      const amount = conditions.phone ? .35 : conditions.tablet ? .65 : 1;
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video || videoFailed || !window.matchMedia) return;
 
-      const positionShot = (index: number, camera: number, enter: number, opacity: number) => {
-        const image = visuals[index];
-        if (!image) return;
-        const shot = heroSequence[index];
-        const slideX = shot.reveal === 'left' ? -2.2 : shot.reveal === 'right' ? 2.2 : 0;
-        const slideY = shot.reveal === 'up' ? 1.8 : 0;
-        const x = ((camera - .24) * shot.travel + slideX * (1 - enter)) * amount;
-        const y = ((camera - .2) * -.8 + slideY * (1 - enter)) * amount;
-        const scale = 1.055 + camera * shot.scale * amount;
-        image.style.transform = 'translate3d(' + x + '%, ' + y + '%, 0) scale(' + scale + ')';
-        image.style.opacity = String(opacity);
-      };
-      const setVisible = (index: number, depth: number) => {
-        const image = visuals[index];
-        if (!image) return;
-        image.style.visibility = 'visible';
-        image.style.zIndex = String(depth);
-        image.style.willChange = 'transform, opacity';
-      };
-      const draw = () => {
-        const p = clamp(clock.position);
-        const i = chapterAt(p);
-        const scene = heroSequence[i];
-        const local = clamp((p - scene.start) / (scene.end - scene.start));
-        const next = heroSequence[i + 1];
-        const windowSize = conditions.phone ? .042 : .052;
-        const approach = next ? ease(clamp((p - (next.start - windowSize)) / windowSize)) : 0;
-        const currentReady = visuals[i]?.hasAttribute('data-ready');
-        const upcoming = approach > 0 && visuals[i + 1]?.hasAttribute('data-ready') ? i + 1 : -1;
-        const fallback = !currentReady && i > 0 ? i - 1 : -1;
-
-        // Promote only active layers; cross-dissolve using composited opacity and movement.
-        if (i !== prevCurrent || upcoming !== prevUpcoming || fallback !== prevFallback) {
-          for (const n of [prevCurrent, prevUpcoming, prevFallback]) {
-            if (n < 0 || n === i || n === upcoming || n === fallback) continue;
-            const image = visuals[n];
-            if (image) {
-              image.style.visibility = 'hidden';
-              image.style.removeProperty('will-change');
-            }
-          }
-          setVisible(fallback, 1);
-          setVisible(i, 2);
-          setVisible(upcoming, 3);
-          prevCurrent = i;
-          prevUpcoming = upcoming;
-          prevFallback = fallback;
-        }
-        if (fallback >= 0) positionShot(fallback, 1, 1, 1);
-        positionShot(i, ease(local), 1, 1);
-        if (upcoming >= 0) positionShot(upcoming, 0, approach, approach);
-        if (panel.current) {
-          panel.current.style.setProperty('--story-copy-lift', (approach * 4) + 'px');
-          panel.current.style.setProperty('--story-copy-alpha', String(1 - approach * .10));
-        }
-        if (i !== last) {
-          last = i;
-          setActive(i);
-        }
-      };
-      node.dataset.enhanced = 'true';
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: node, pin: true, pinSpacing: true, start: 'top top',
-          end: () => '+=' + Math.round(node.getBoundingClientRect().height * multiplier),
-          scrub: conditions.phone ? .32 : conditions.tablet ? .45 : .57, invalidateOnRefresh: true, anticipatePin: 1,
-        },
-      });
-      timeline.to(clock, { position: 1, duration: 1, ease: 'none', onUpdate: draw }, 0);
-      trigger.current = timeline.scrollTrigger ?? null;
-      draw();
-      return () => {
-        trigger.current = null;
-        delete node.dataset.enhanced;
-        const frame = panel.current;
-        frame?.style.removeProperty('--story-copy-lift');
-        frame?.style.removeProperty('--story-copy-alpha');
-        visuals.forEach((img) => img?.removeAttribute('style'));
-      };
-    });
-    return () => media.revert();
-  }, []);
-
-  const chooseChapter = (index: number) => {
-    const scroll = trigger.current;
-    if (scroll) {
-      const start = heroSequence[index].start + (index === 0 ? 0 : .009);
-      window.scrollTo({ top: Math.ceil(scroll.start + (scroll.end - scroll.start) * start), behavior: 'smooth' });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      try {
+        video.pause();
+      } catch {
+        // Ignore pause errors in restricted environments / jsdom.
+      }
       return;
     }
-    setActive(index);
-  };
 
-  const current = heroSequence[active];
-  const primaryTo = resolveHeroLink(current.to, publishedSlugs);
-  const terminal = active === 0 || active === total - 1;
+    const media = gsap.matchMedia(section);
+    media.add(
+      {
+        desktop: '(min-width: 1024px)',
+        tablet: '(min-width: 761px) and (max-width: 1023px)',
+        phone: '(max-width: 760px)',
+        shortLandscape: '(max-height: 480px) and (orientation: landscape)',
+      },
+      ({ conditions }) => {
+        if (!conditions || conditions.shortLandscape || !section.getBoundingClientRect().height) {
+          return;
+        }
+
+        const duration = readyDuration > 0 ? readyDuration : 12;
+        const pxPerSecond = conditions.desktop ? 190 : conditions.tablet ? 135 : 88;
+        const minDist = conditions.desktop ? 1900 : conditions.tablet ? 1300 : 760;
+        const maxDist = conditions.desktop ? 3400 : conditions.tablet ? 2100 : 1250;
+        const scrollDistance = Math.min(maxDist, Math.max(minDist, Math.round(duration * pxPerSecond)));
+
+        let mode: 'autoplay' | 'scrub' = 'autoplay';
+        let heroVisible = window.scrollY <= scrollDistance;
+        let targetProgress = 0;
+        let currentProgress = 0;
+        let pendingSeek = false;
+        let rafId = 0;
+        let resumeTimer = 0;
+        let lastFrameTime = 0;
+
+        const clearResumeTimer = () => {
+          if (resumeTimer) {
+            window.clearTimeout(resumeTimer);
+            resumeTimer = 0;
+          }
+        };
+
+        const safePlay = () => {
+          if (document.hidden || !heroVisible) return;
+          video.muted = true;
+          const attempt = video.play();
+          if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(() => {
+              // Autoplay blocked or jsdom stubbed play(); poster remains visible.
+            });
+          }
+        };
+
+        const safePause = () => {
+          try {
+            video.pause();
+          } catch {
+            // Ignore pause errors in jsdom.
+          }
+        };
+
+        const applyVideoTime = (progress: number) => {
+          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+          const endTime = Math.max(0, video.duration - 0.04);
+          const nextTime = clamp01(progress) * endTime;
+
+          if (video.seeking) {
+            pendingSeek = true;
+            return;
+          }
+          if (Math.abs(video.currentTime - nextTime) > 0.015) {
+            try {
+              video.currentTime = nextTime;
+            } catch {
+              // Ignore seek errors on unsupported / jsdom elements.
+            }
+          }
+        };
+
+        const resumeAutoplay = () => {
+          clearResumeTimer();
+          if (document.hidden || !heroVisible) return;
+          mode = 'autoplay';
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          pendingSeek = false;
+          lastFrameTime = 0;
+          safePlay();
+        };
+
+        const scheduleResume = () => {
+          clearResumeTimer();
+          resumeTimer = window.setTimeout(resumeAutoplay, 220);
+        };
+
+        const tick = (now: number) => {
+          rafId = 0;
+          if (mode !== 'scrub') {
+            lastFrameTime = 0;
+            return;
+          }
+          const dt = lastFrameTime ? Math.min(0.064, (now - lastFrameTime) / 1000) : 1 / 60;
+          lastFrameTime = now;
+
+          const alpha = 1 - Math.exp(-dt * 12);
+          currentProgress += (targetProgress - currentProgress) * alpha;
+          if (Math.abs(targetProgress - currentProgress) < 0.0008) {
+            currentProgress = targetProgress;
+          }
+
+          applyVideoTime(currentProgress);
+
+          if (Math.abs(targetProgress - currentProgress) >= 0.0008 || pendingSeek) {
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            lastFrameTime = 0;
+          }
+        };
+
+        const wakeLoop = () => {
+          if (!rafId && mode === 'scrub') {
+            rafId = window.requestAnimationFrame(tick);
+          }
+        };
+
+        const onSeeked = () => {
+          if (mode === 'scrub' && pendingSeek) {
+            pendingSeek = false;
+            applyVideoTime(currentProgress);
+            wakeLoop();
+          }
+        };
+
+        const onVisibilityChange = () => {
+          if (document.hidden) {
+            clearResumeTimer();
+            safePause();
+          } else if (heroVisible && mode === 'autoplay') {
+            safePlay();
+          }
+        };
+
+        video.addEventListener('seeked', onSeeked);
+        document.addEventListener('visibilitychange', onVisibilityChange);
+
+        let lastScrollPos = window.scrollY;
+
+        const st = ScrollTrigger.create({
+          trigger: section,
+          pin: true,
+          pinSpacing: true,
+          start: 'top top',
+          end: () => `+=${scrollDistance}`,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const scrollPos = self.scroll();
+            const moved = Math.abs(scrollPos - lastScrollPos) > 1.5;
+            lastScrollPos = scrollPos;
+            heroVisible = self.progress < 0.998;
+            if (!moved) return;
+
+            const p = clamp01(self.progress);
+            if (mode !== 'scrub') {
+              mode = 'scrub';
+              safePause();
+              currentProgress =
+                Number.isFinite(video.duration) && video.duration > 0
+                  ? clamp01(video.currentTime / video.duration)
+                  : p;
+            }
+            targetProgress = p;
+            wakeLoop();
+            if (heroVisible) {
+              scheduleResume();
+            }
+          },
+          onLeave: () => {
+            heroVisible = false;
+            clearResumeTimer();
+            safePause();
+          },
+          onEnterBack: () => {
+            heroVisible = true;
+            scheduleResume();
+          },
+          onRefresh: (self) => {
+            heroVisible = self.progress < 0.998;
+            if (mode === 'scrub') {
+              targetProgress = clamp01(self.progress);
+              currentProgress = targetProgress;
+              applyVideoTime(currentProgress);
+            }
+          },
+        });
+
+        // Start playing immediately when visible on landing.
+        if (heroVisible) {
+          safePlay();
+        }
+
+        return () => {
+          clearResumeTimer();
+          if (rafId) window.cancelAnimationFrame(rafId);
+          video.removeEventListener('seeked', onSeeked);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          st.kill();
+        };
+      }
+    );
+
+    if (readyDuration > 0) {
+      ScrollTrigger.refresh();
+    }
+
+    return () => media.revert();
+  }, [readyDuration, videoFailed]);
+
+  const primaryTo = resolveHeroLink(HERO.to, publishedSlugs);
 
   return (
-    <section ref={stage} className="trance-story" aria-label="From Vision to Experience" data-chapter={current.id}>
+    <section
+      id="home-hero"
+      ref={sectionRef}
+      className="trance-story"
+      aria-label="Trance Events and Management Showreel Banner"
+    >
       <div className="trance-story__viewport">
         <div className="trance-story__depth" aria-hidden="true">
-          <img className="trance-story__underlay" src={FIRST} alt="" decoding="async" onError={(event) => {
-            if (event.currentTarget.getAttribute('src') !== FALLBACK) event.currentTarget.src = FALLBACK;
-          }} />
-          {heroSequence.map((chapter, index) => (
-            <img ref={(img) => { layers.current[index] = img; }} key={chapter.id} className="trance-story__shot"
-              src={index === 0 ? FIRST : undefined} alt="" width="1600" height="900" decoding="async"
-              data-selected={active === index ? 'true' : undefined}
-              {...(index === 0 ? { fetchpriority: 'high' } : {})}
-              data-focal={chapter.focal}
-              onLoad={(event) => event.currentTarget.setAttribute('data-ready', '')}
-              onError={(event) => {
-                if (event.currentTarget.getAttribute('src') !== FALLBACK) event.currentTarget.src = FALLBACK;
-              }} />
-          ))}
+          {!videoFailed ? (
+            <video
+              ref={videoRef}
+              className="trance-story__video"
+              src={VIDEO_SRC}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              controlsList="nodownload noplaybackrate"
+              onError={() => setVideoFailed(true)}
+            />
+          ) : (
+            <img
+              className="trance-story__underlay"
+              src={POSTER_FALLBACK}
+              alt=""
+              width="1600"
+              height="900"
+              decoding="async"
+            />
+          )}
         </div>
-        <div className="trance-story__grade" aria-hidden="true" />
-        <div className="trance-story__body">
-          <div className="trance-story__copy" ref={panel}>
 
-            <span className="trance-story__eyebrow"><span className="trance-story__badge-icon" aria-hidden="true"><img key={current.badgeIcon} src={current.badgeIcon} alt="" width="22" height="22" decoding="async" /></span>{current.label}</span>
-            <h1>
-              <FoldText key={current.id} text={current.title} trigger="mount"
-                splitBy="word" duration={0.62} stagger={0.075} foldAngle={82} creaseShading={0.34}
-                ease="power3.out" replayOnEnter={false} />
-            </h1>
-            <p>{current.description}</p>
-            <div className="trance-story__actions">
-              <Link className="trance-story__cta trance-story__cta--primary" to={primaryTo}>{isInquiryCta(primaryTo) && <InquiryIcon />}{current.cta}{!isInquiryCta(primaryTo) && <IconArrowRight size={17} />}</Link>
-              {terminal && <Link className="trance-story__cta" to="/services">Explore Our Services</Link>}
+        {/* EMPL-inspired dark scrim + halftone dot-matrix texture overlay */}
+        <div className="trance-story__grade" aria-hidden="true" />
+        <div className="trance-story__halftone" aria-hidden="true" />
+
+        <div className="trance-story__body">
+          <div className="trance-story__copy">
+            <span className="trance-story__eyebrow">
+              <span className="trance-story__badge-icon" aria-hidden="true">
+                <img
+                  src={HERO.badgeIcon}
+                  alt=""
+                  width="24"
+                  height="24"
+                  decoding="async"
+                />
+              </span>
+              <span>{HERO.label}</span>
+            </span>
+
+            <h1 className="trance-story__headline">{HERO.title}</h1>
+            <div className="trance-story__rule" aria-hidden="true" />
+
+            <div className="trance-story__lockup">
+              <span className="trance-story__amp" aria-hidden="true">&amp;</span>
+              <div className="trance-story__subblock">
+                {tagline && <p className="trance-story__tagline">{tagline}</p>}
+                <p className="trance-story__desc">{HERO.description}</p>
+              </div>
             </div>
-          </div>
-          <nav className="trance-story__chapters" aria-label="Hero chapters (reduced motion)">
-            <span className="trance-story__chapters-label" aria-hidden="true">THE EXPERIENCE</span>
-            {heroSequence.map((chapter, index) => (
-              <button type="button" className="trance-story__chapter" key={chapter.id}
-                onClick={() => chooseChapter(index)} aria-current={index === active ? 'step' : undefined}
-                aria-label={chapter.name + ' chapter'} title={chapter.name}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <span className="trance-story__chapter-name">{chapter.name}</span>
-              </button>
-            ))}
-          </nav>
-          <div className="trance-story__footer">
-            <Link className="trance-story__skip" to="/#upcoming-events" onClick={(event) => {
-              if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-              window.requestAnimationFrame(() => document.getElementById('upcoming-events-heading')?.focus({ preventScroll: true }));
-            }}>Skip experience <IconArrowRight size={15} /></Link>
+
+            <div className="trance-story__actions">
+              <Link className="trance-story__cta trance-story__cta--primary" to={primaryTo}>
+                <InquiryIcon tone="light" />
+                <span>{HERO.cta}</span>
+              </Link>
+              <Link className="trance-story__cta trance-story__cta--outline" to="/services">
+                Explore Services
+              </Link>
+            </div>
           </div>
         </div>
       </div>

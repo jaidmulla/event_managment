@@ -96,6 +96,7 @@ export const SEED_SERVICES: ServiceItem[] = [
     ],
     iconKey: 'gifts',
     coverFallbackKey: 'service-gifts',
+    coverVideoUrl: '/Gifts.mp4',
     galleryMediaIds: [],
     galleryFallbackKeys: ['service-gifts', 'service-gifts-detail', 'hero-consultancy'],
     visibility: 'published',
@@ -126,6 +127,7 @@ export const SEED_SERVICES: ServiceItem[] = [
     ],
     iconKey: 'artist',
     coverFallbackKey: 'service-artist',
+    coverVideoUrl: '/Artists.mp4',
     galleryMediaIds: [],
     galleryFallbackKeys: ['service-artist', 'service-artist-detail', 'hero-gala'],
     visibility: 'published',
@@ -156,6 +158,7 @@ export const SEED_SERVICES: ServiceItem[] = [
     ],
     iconKey: 'promotions',
     coverFallbackKey: 'service-promotions',
+    coverVideoUrl: '/Promotions.mp4',
     galleryMediaIds: [],
     galleryFallbackKeys: ['service-promotions', 'service-promotions-detail', 'hero-summit'],
     visibility: 'published',
@@ -197,6 +200,7 @@ export const SEED_SERVICES: ServiceItem[] = [
 
 export const SEED_SETTINGS: SiteSettings = {
   companyName: 'Trance Events and Management',
+  tagline: 'You Dream It, We Do It.',
   phone: '+91 9768585650',
   email: 'enquiry@tranceevetns.com',
   address: 'Pune, Maharashtra 411001',

@@ -8,6 +8,7 @@ import { IconArrowLeft, IconArrowRight } from '../icons/BrandIcons';
 import { InquiryIcon } from '../icons/InquiryIcon';
 import { isInquiryCta } from '../../lib/inquiryCta';
 import { resolveHeroHeadingImages } from '../../lib/mediaAssets';
+import { SEED_SETTINGS } from '../../lib/seedData';
 
 const HERO_MASK = {
   mediaType: 'image',
@@ -28,7 +29,8 @@ const HERO_MASK = {
 } as const;
 
 export default function ClassicHomeHero() {
-  const { banners, resolveImage } = useData();
+  const { banners, settings, resolveImage } = useData();
+  const tagline = settings.tagline?.trim() || SEED_SETTINGS.tagline;
   const [activeSlide, setActiveSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
@@ -80,6 +82,8 @@ export default function ClassicHomeHero() {
                   <MaskedHeading tag="span" text={currentBanner.headingLine2} src={accentImage} className="hero__title-accent" {...HERO_MASK} />
                 </h1>
 
+                {tagline && <span className="eyebrow">{tagline}</span>}
+
                 <p className="hero__sub">{currentBanner.subheadline}</p>
 
               </AnimatedContent>
@@ -103,7 +107,7 @@ export default function ClassicHomeHero() {
                     <span>{currentBanner.primaryCtaLabel}</span>
                     {!isInquiryCta(currentBanner.primaryCtaTo) && <IconArrowRight size={17} className="btn-arrow" />}
                   </SpecularButton>
-                  <Link to={currentBanner.secondaryCtaTo} className="btn btn--glass btn--lg">
+                  <Link to={currentBanner.secondaryCtaTo} className="btn btn--ghost-light btn--lg">
                     {isInquiryCta(currentBanner.secondaryCtaTo) && <InquiryIcon tone="dark" />}
                     {currentBanner.secondaryCtaLabel}
                   </Link>

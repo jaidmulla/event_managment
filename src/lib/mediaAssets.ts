@@ -10,8 +10,10 @@ import servicePromotions from '../assets/images/service-promotions.jpg';
 import servicePromotionsDetail from '../assets/images/service-promotions-detail.jpg';
 import serviceTableBooking from '../assets/images/service-table-booking.jpg';
 import tranceLogo from '../assets/trance-logo-web.webp';
+import tranceLogoLight from '../assets/trance-logo-light.webp';
 
 export const TRANCE_LOGO_URL = tranceLogo;
+export const TRANCE_LOGO_LIGHT_URL = tranceLogoLight;
 
 export const FALLBACK_MEDIA: Record<string, string> = {
   'hero-summit': heroSummit,
