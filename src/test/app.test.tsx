@@ -95,19 +95,17 @@ describe('Trance Fresh Glass — Core functional & business rules', () => {
     expect(within(calendar).getAllByRole('article')).toHaveLength(2);
   });
 
-  it('shows transparent concept cards on the public site when no upcoming events exist', async () => {
+  it('hides event cards and shows the empty state on the public site when no published upcoming events exist', async () => {
     preview.events = [];
     const publicMode = vi.spyOn(firebaseConfig, 'isLocalPreviewAllowed').mockReturnValue(false);
     try {
       renderAt('/');
       const calendar = await screen.findByRole('region', { name: 'Upcoming Events' });
-      expect(await within(calendar).findAllByRole('article')).toHaveLength(3);
-      expect(within(calendar).getByText(/No confirmed public dates have been announced yet/)).toBeInTheDocument();
-      expect(within(calendar).getAllByText('Date not scheduled')).toHaveLength(3);
-      expect(within(calendar).getAllByText('Venue not scheduled')).toHaveLength(3);
-      expect(within(calendar).queryByText(/Sample date:/)).not.toBeInTheDocument();
-      expect(calendar.querySelector('.event-date-badge')).toBeNull();
-      for (const link of within(calendar).getAllByRole('link', { name: 'Plan a similar event' })) {
+      expect(await within(calendar).findByText('No public upcoming events announced yet')).toBeInTheDocument();
+      expect(within(calendar).queryAllByRole('article')).toHaveLength(0);
+      expect(within(calendar).queryByText('Corporate Leadership Summit')).not.toBeInTheDocument();
+      expect(within(calendar).queryByText('Date not scheduled')).not.toBeInTheDocument();
+      for (const link of within(calendar).getAllByRole('link', { name: /Plan With Us/i })) {
         expect(link).toHaveAttribute('href', '/contact?type=general');
       }
       expect(await fetchEvents(true)).toHaveLength(0);

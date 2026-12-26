@@ -7,10 +7,9 @@ import { IconArrowRight, IconCalendar, ServiceIcon } from '../components/icons/B
 import { DynamicServiceIcon } from '../components/icons/DynamicServiceIcon';
 import { SectionBadgeIcon } from '../components/icons/SectionBadgeIcon';
 import { PRINCIPLE_FLATICON_MAP, SERVICE_FLATICON_MAP } from '../components/icons/serviceIconMap';
-import { demoEvents, eventDateLabel } from '../lib/events';
+import { eventDateLabel } from '../lib/events';
 import { publicPhoneHref } from '../lib/publicContact';
 import { resolveServiceVideoUrl } from '../lib/serviceVideo';
-import { isLocalPreviewAllowed } from '../lib/firebase';
 import { SEED_SETTINGS } from '../lib/seedData';
 import { ImmersiveHero } from '../components/hero/ImmersiveHero';
 import { ServiceCoverVideo } from '../components/ui/ServiceCoverVideo';
@@ -32,9 +31,7 @@ export const HomePage: React.FC = () => {
   const [params] = useSearchParams();
   const classicHero =
     params.get('hero') === 'classic' || import.meta.env.VITE_TRANCE_HERO_MODE === 'classic';
-  const showEventConcepts =
-    eventFeed === 'ready' && events.length === 0 && !isLocalPreviewAllowed();
-  const calendarCards = showEventConcepts ? demoEvents() : events;
+  const noPublishedEvents = eventFeed === 'ready' && events.length === 0;
   const featuredServices = services.slice(0, 3);
   const tagline = settings.tagline?.trim() || SEED_SETTINGS.tagline;
 
@@ -201,16 +198,16 @@ export const HomePage: React.FC = () => {
                 Events
               </h2>
               <p className="section-lead empl-section-lead">
-                {showEventConcepts
-                  ? 'No confirmed public dates have been announced yet. Explore examples of the events Trance can plan for you.'
+                {noPublishedEvents
+                  ? 'No confirmed public dates have been announced yet.'
                   : 'Find dates, venues, and booking options for upcoming public events from Trance.'}
               </p>
             </div>
             <Link
-              to={showEventConcepts ? '/contact?type=general' : '/contact?type=booking'}
+              to={noPublishedEvents ? '/contact?type=general' : '/contact?type=booking'}
               className="btn btn--primary"
             >
-              {showEventConcepts ? 'Plan With Us' : 'Request Booking'}
+              {noPublishedEvents ? 'Plan With Us' : 'Request Booking'}
               <IconArrowRight size={16} className="btn-arrow" />
             </Link>
           </div>
@@ -219,7 +216,7 @@ export const HomePage: React.FC = () => {
           {eventFeed === 'error' && (
             <p role="status">Unable to load the event calendar right now. Please check back shortly.</p>
           )}
-          {eventFeed === 'ready' && calendarCards.length === 0 ? (
+          {noPublishedEvents ? (
             <div className="empl-events-empty">
               <span className="icon-chip icon-chip--lg">
                 <IconCalendar size={26} />
@@ -235,9 +232,9 @@ export const HomePage: React.FC = () => {
                 Plan With Us
               </Link>
             </div>
-          ) : calendarCards.length > 0 ? (
+          ) : events.length > 0 ? (
             <div className="events-grid">
-              {calendarCards.map((evt) => {
+              {events.map((evt) => {
                 const badge = formatEventDateBadge(evt.eventDate);
                 return (
                   <GlassPanel key={evt.id} as="article" interactive className="event-card">
@@ -250,12 +247,10 @@ export const HomePage: React.FC = () => {
                         className="event-card__img"
                       />
                       <div className="event-card__overlay" aria-hidden="true" />
-                      {!showEventConcepts && (
-                        <div className="event-date-badge" aria-hidden="true">
-                          <div className="event-date-badge__month">{badge.month}</div>
-                          <div className="event-date-badge__day">{badge.day}</div>
-                        </div>
-                      )}
+                      <div className="event-date-badge" aria-hidden="true">
+                        <div className="event-date-badge__month">{badge.month}</div>
+                        <div className="event-date-badge__day">{badge.day}</div>
+                      </div>
                     </div>
                     <div className="event-card__body">
                       <div className="event-card__badges">
@@ -274,15 +269,9 @@ export const HomePage: React.FC = () => {
                             decoding="async"
                           />
                           <span>
-                            {showEventConcepts ? (
-                              'Date not scheduled'
-                            ) : (
-                              <>
-                                {evt.isDemo ? 'Sample date: ' : ''}
-                                <time dateTime={evt.eventDate}>{eventDateLabel(evt.eventDate)}</time>
-                                {evt.eventTime && <> · {evt.eventTime}</>}
-                              </>
-                            )}
+                            {evt.isDemo ? 'Sample date: ' : ''}
+                            <time dateTime={evt.eventDate}>{eventDateLabel(evt.eventDate)}</time>
+                            {evt.eventTime && <> · {evt.eventTime}</>}
                           </span>
                         </div>
                         <div className="event-card__meta-row">
@@ -294,7 +283,7 @@ export const HomePage: React.FC = () => {
                             height={20}
                             decoding="async"
                           />
-                          <span>{showEventConcepts ? 'Venue not scheduled' : evt.location}</span>
+                          <span>{evt.location}</span>
                         </div>
                       </div>
                       <div className="event-card__footer">
