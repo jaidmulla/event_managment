@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
             <h3 className="footer-heading">Navigation</h3>
             <ul className="footer-list">
               <li><Link to="/" className="footer-link">Home</Link></li>
-              <li><Link to="/services" className="footer-link">Services</Link></li>
+              <li><Link to="/#services" className="footer-link">Services</Link></li>
               <li><Link to="/contact" className="footer-link">Contact</Link></li>
               <li><Link to="/contact?type=booking" className="footer-link">Request Appointment</Link></li>
             </ul>

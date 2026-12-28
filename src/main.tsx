@@ -1,3 +1,4 @@
+import './styles/emerald-reference.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/tokens.css';
@@ -28,3 +29,71 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>
 );
+
+/* trance-nav-scroll-reveal */
+if (typeof window !== 'undefined') {
+  const threshold = 120;
+  let ticking = false;
+  const syncNavVisibility = () => {
+    const visible = window.scrollY > threshold;
+    document.documentElement.dataset.navVisible = visible ? 'true' : 'false';
+    ticking = false;
+  };
+  syncNavVisibility();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(syncNavVisibility);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+}
+
+/* trance-hero-auto-rotate */
+if (typeof window !== 'undefined') {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroSlides = [
+    {
+      heading: 'Grand Spaces & Iconic Celebrations',
+      tagline: 'Strategic business consultancy and refined event management — connecting curated gifting, live artist coordination, and brand promotions into memorable experiences.',
+    },
+    {
+      heading: 'Grand Spaces & Iconic Celebrations',
+      tagline: 'Bespoke hampers, delegate kits, and calm on-ground coordination tailored for summits, launches, and milestones.',
+    },
+    {
+      heading: 'Grand Spaces & Iconic Celebrations',
+      tagline: 'Seamless stage production, acoustic ensembles, and high-impact pavilions engineered for lasting impressions.',
+    },
+  ];
+
+  let slideIndex = 0;
+  const getHeroTargets = () => {
+    const hero =
+      document.querySelector('#hero, .hero, .hero-section, [class*="hero-section"]') ||
+      Array.from(document.querySelectorAll('section')).find((s) => s.querySelector('video'));
+    if (!hero) return null;
+    const h1 = hero.querySelector('h1');
+    const p = hero.querySelector('p');
+    if (!h1 || !p) return null;
+    return { h1, p };
+  };
+
+  if (!reducedMotion) {
+    window.setInterval(() => {
+      const targets = getHeroTargets();
+      if (!targets) return;
+      slideIndex = (slideIndex + 1) % heroSlides.length;
+      const next = heroSlides[slideIndex];
+      document.documentElement.dataset.heroSwap = 'out';
+      window.setTimeout(() => {
+        targets.h1.textContent = next.heading;
+        targets.p.textContent = next.tagline;
+        document.documentElement.dataset.heroSwap = 'in';
+      }, 380);
+    }, 4800);
+  }
+}

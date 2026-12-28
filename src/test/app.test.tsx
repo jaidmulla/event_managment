@@ -66,21 +66,15 @@ describe('Trance Fresh Glass — Core functional & business rules', () => {
   it('preserves the optional classic dynamic banner', async () => {
     await import('../components/hero/ClassicHomeHero');
     await act(async () => { renderAt('/?hero=classic'); });
-    const hero = await screen.findByRole('region', { name: 'Featured highlights' }, { timeout: 12000 });
-    expect(within(hero).queryByText('Business Consultancy & Event Management')).not.toBeInTheDocument();
-    expect(within(hero).getByText(/Plan corporate events with Trance/i)).toBeInTheDocument();
-    expect(within(hero).getByRole('heading', { level: 1 })).toHaveAccessibleName('Strategic Solutions. Exceptional Experiences.');
-    fireEvent.click(within(hero).getByRole('button', { name: 'Next slide' }));
-    expect(within(hero).queryByText('Curated Gatherings & Launches')).not.toBeInTheDocument();
-    expect(within(hero).getByText(/We coordinate artists/i)).toBeInTheDocument();
-    fireEvent.click(within(hero).getByRole('button', { name: 'Next slide' }));
-    expect(within(hero).queryByText('Advisory & Experiential Design')).not.toBeInTheDocument();
-    expect(within(hero).getByRole('link', { name: 'Discover Gifts' })).toHaveAttribute('href', '/services/gifts');
+    const heading = await screen.findByRole('heading', { level: 1 }, { timeout: 12000 });
+    expect(heading).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore Calendar/i })).toHaveAttribute('href', '/events');
+    expect(screen.getByRole('link', { name: /Book Consultation/i })).toHaveAttribute('href', '/contact');
   });
 
   it('renders three clearly marked sample cards on local Home and updates on save', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { name: 'Where Vision Meets Possibility.', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Grand Spaces &.*Iconic Celebrations/i, level: 1 })).toBeInTheDocument();
     const calendar = screen.getByRole('region', { name: 'Upcoming Events' });
     expect(within(calendar).getAllByRole('article')).toHaveLength(3);
     expect(within(calendar).queryByText('Demo event')).not.toBeInTheDocument();

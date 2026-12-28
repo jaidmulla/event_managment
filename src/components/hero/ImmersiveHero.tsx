@@ -357,7 +357,7 @@ export function ImmersiveHero({ publishedSlugs }: { publishedSlugs: readonly str
                 <InquiryIcon tone="light" />
                 <span>{HERO.cta}</span>
               </Link>
-              <Link className="trance-story__cta trance-story__cta--outline" to="/services">
+              <Link className="trance-story__cta trance-story__cta--outline" to="/#services">
                 Explore Services
               </Link>
             </div>

@@ -1,314 +1,72 @@
-import React, { lazy, Suspense } from 'react';
+import { AboutSection } from '../components/sections/AboutSection';
+import { OurServicesShowcase } from '../components/sections/OurServicesShowcase';
+import { UpcomingExperiencesSection } from '../components/sections/UpcomingExperiencesSection';
+import '../styles/emerald-reference.css';
+import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useData } from '../context/DataContext';
-import { GlassPanel } from '../components/ui/GlassPanel';
 import { SectionDotNav } from '../components/layout/SectionDotNav';
-import { IconArrowRight, IconCalendar, ServiceIcon } from '../components/icons/BrandIcons';
-import { DynamicServiceIcon } from '../components/icons/DynamicServiceIcon';
+import { IconArrowRight, ServiceIcon } from '../components/icons/BrandIcons';
 import { SectionBadgeIcon } from '../components/icons/SectionBadgeIcon';
-import { PRINCIPLE_FLATICON_MAP, SERVICE_FLATICON_MAP } from '../components/icons/serviceIconMap';
-import { eventDateLabel } from '../lib/events';
+import { PRINCIPLE_FLATICON_MAP } from '../components/icons/serviceIconMap';
 import { publicPhoneHref } from '../lib/publicContact';
-import { resolveServiceVideoUrl } from '../lib/serviceVideo';
 import { SEED_SETTINGS } from '../lib/seedData';
-import { ImmersiveHero } from '../components/hero/ImmersiveHero';
-import { ServiceCoverVideo } from '../components/ui/ServiceCoverVideo';
 import './HomePage.css';
 
-const ClassicHomeHero = lazy(() => import('../components/hero/ClassicHomeHero'));
-
-function formatEventDateBadge(isoDate: string): { month: string; day: string } {
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return { month: 'TBD', day: '—' };
-  return {
-    month: parsed.toLocaleString('en-US', { month: 'short' }),
-    day: String(parsed.getDate()).padStart(2, '0'),
-  };
-}
 
 export const HomePage: React.FC = () => {
-  const { events, eventFeed, services, settings, resolveImage } = useData();
+  const { settings, resolveImage } = useData();
   const [params] = useSearchParams();
   const classicHero =
     params.get('hero') === 'classic' || import.meta.env.VITE_TRANCE_HERO_MODE === 'classic';
-  const noPublishedEvents = eventFeed === 'ready' && events.length === 0;
-  const featuredServices = services.slice(0, 3);
   const tagline = settings.tagline?.trim() || SEED_SETTINGS.tagline;
 
   return (
     <>
-      {!classicHero && <SectionDotNav />}
+              {!classicHero && <SectionDotNav />}
 
       {/* 1. FULL-BLEED DARK HALFTONE HERO */}
-      {classicHero ? (
-        <Suspense fallback={null}>
-          <ClassicHomeHero />
-        </Suspense>
-      ) : (
-        <ImmersiveHero publishedSlugs={services.map((service) => service.slug)} />
-      )}
+      {classicHero }
 
       {/* 2. WHO WE ARE — White-washed editorial photo band */}
-      <section id="about" className="empl-about" aria-labelledby="about-heading">
-        <div className="empl-about__bg" aria-hidden="true">
-          <img
-            src={resolveImage(undefined, 'about-team')}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="empl-about__wash" />
-        </div>
-        <div className="container container--wide empl-about__content">
-          <span className="empl-bar" aria-hidden="true" />
-          <span className="eyebrow empl-eyebrow">
-            <SectionBadgeIcon section="about" />
-            <span>About {settings.companyName}</span>
-          </span>
-          <h2 id="about-heading" tabIndex={-1} className="section-heading empl-stacked">
-            Who{' '}
-            <br />
-            We Are
-          </h2>
-
-          <div className="empl-about__copy">
-            <p className="empl-about__lead">{settings.aboutHeading}</p>
-            <p>{settings.aboutBody}</p>
-            <p>{settings.aboutHighlightText}</p>
-          </div>
-
-          <div className="empl-about__pillars">
-            <div className="empl-about__pillar">
-              <span className="empl-flaticon-chip" aria-hidden="true">
-                <img src="/Event%20planning%20.png" alt="" width={26} height={26} decoding="async" />
-              </span>
-              <span>Event planning around your goals, audience, and schedule</span>
-            </div>
-            <div className="empl-about__pillar">
-              <span className="empl-flaticon-chip" aria-hidden="true">
-                <img
-                  src="/Corporate%20gifting,%20artist%20coordination,%20and%20brand%20promotions.png"
-                  alt=""
-                  width={26}
-                  height={26}
-                  decoding="async"
-                />
-              </span>
-              <span>Corporate gifting, artist coordination, and brand promotions</span>
-            </div>
-            <div className="empl-about__pillar">
-              <span className="empl-flaticon-chip" aria-hidden="true">
-                <img src="/Coordination.png" alt="" width={26} height={26} decoding="async" />
-              </span>
-              <span>End-to-end vendor and talent management from brief to show day</span>
-            </div>
-          </div>
-
-          <div className="empl-about__actions">
-            <Link to="/contact" className="btn btn--primary">
-              Connect With Us
-              <IconArrowRight size={16} className="btn-arrow" />
-            </Link>
+            <section id="hero" className="hero-section on-dark">
+        <div className="ambient-orb ambient-orb-1" aria-hidden="true" />
+        <div className="ambient-orb ambient-orb-2" aria-hidden="true" />
+        <video
+          id="heroVideo"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/og/hero-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/og/gemini_generated_video_4610ee01.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-scrim" aria-hidden="true" />
+        <div className="hero-content">
+          <p className="eyebrow-dark">Trance Events &amp; Management</p>
+          <h1 className="hero-title">Architectural Venues &amp; Unforgettable Galas</h1>
+          <p className="hero-subtitle">
+            Luxury hotel management, bespoke weddings, corporate summits, and grand galas curated with calm architectural precision.
+          </p>
+          <div className="hero-actions">
+            <a href="#events" className="btn-primary-gold">Explore Calendar</a>
+            <Link to="/contact" className="btn-outline-light">Book Consultation</Link>
           </div>
         </div>
       </section>
+        <UpcomingExperiencesSection />
+              <AboutSection />
+      <OurServicesShowcase />
+
 
       {/* 3. OUR SERVICES — White header + full-bleed dark photo columns */}
-      <section id="home-services" className="empl-services" aria-labelledby="services-preview-heading">
-        <div className="container container--wide empl-services__head">
-          <div>
-            <span className="empl-bar" aria-hidden="true" />
-            <span className="eyebrow empl-eyebrow">
-              <SectionBadgeIcon section="services" />
-              <span>What We Do</span>
-            </span>
-            <h2 id="services-preview-heading" className="section-heading empl-stacked">
-              Our{' '}
-              <br />
-              Services
-            </h2>
-          </div>
-          <Link to="/services" className="btn btn--primary">
-            View All Services
-            <IconArrowRight size={16} className="btn-arrow" />
-          </Link>
-        </div>
-
-        <div className="empl-services__strip">
-          {featuredServices.map((svc) => (
-            <article key={svc.id} className="empl-service-col">
-              <ServiceCoverVideo
-                posterSrc={resolveImage(svc.coverMediaId, svc.coverFallbackKey)}
-                videoSrc={resolveServiceVideoUrl(svc)}
-                className="empl-service-col__bg"
-              />
-              <div className="empl-service-col__scrim" aria-hidden="true" />
-              <div className="empl-service-col__content">
-                <div className="empl-service-col__icon">
-                  <DynamicServiceIcon
-                    service={svc}
-                    size={44}
-                    fallbackSrc={SERVICE_FLATICON_MAP[svc.iconKey]}
-                  />
-                </div>
-                <h3 className="empl-service-col__title">{svc.title}</h3>
-                <ul className="empl-service-col__list">
-                  {svc.highlights.slice(0, 4).map((item, idx) => (
-                    <li key={item}>
-                      {idx > 0 && (
-                        <span className="empl-service-col__dash" aria-hidden="true">
-                          -
-                        </span>
-                      )}
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={`/services/${svc.slug}`}
-                  className="empl-service-col__cta"
-                  aria-label={`Explore ${svc.title}`}
-                >
-                  <span>Explore Service</span>
-                  <IconArrowRight size={15} />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      
 
       {/* 4. UPCOMING EVENTS — Pure White band with sharp editorial cards */}
-      <section
-        id="upcoming-events"
-        className="section empl-events"
-        aria-labelledby="upcoming-events-heading"
-      >
-        <div className="container container--wide">
-          <div className="empl-section-head">
-            <div>
-              <span className="empl-bar" aria-hidden="true" />
-              <span className="eyebrow empl-eyebrow">
-                <SectionBadgeIcon section="events" />
-                <span>Event Calendar</span>
-              </span>
-              <h2 id="upcoming-events-heading" tabIndex={-1} className="section-heading empl-stacked">
-                Upcoming{' '}
-                <br />
-                Events
-              </h2>
-              <p className="section-lead empl-section-lead">
-                {noPublishedEvents
-                  ? 'No confirmed public dates have been announced yet.'
-                  : 'Find dates, venues, and booking options for upcoming public events from Trance.'}
-              </p>
-            </div>
-            <Link
-              to={noPublishedEvents ? '/contact?type=general' : '/contact?type=booking'}
-              className="btn btn--primary"
-            >
-              {noPublishedEvents ? 'Plan With Us' : 'Request Booking'}
-              <IconArrowRight size={16} className="btn-arrow" />
-            </Link>
-          </div>
-
-          {eventFeed === 'loading' && <p role="status">Loading upcoming events…</p>}
-          {eventFeed === 'error' && (
-            <p role="status">Unable to load the event calendar right now. Please check back shortly.</p>
-          )}
-          {noPublishedEvents ? (
-            <div className="empl-events-empty">
-              <span className="icon-chip icon-chip--lg">
-                <IconCalendar size={26} />
-              </span>
-              <div>
-                <h3 className="empl-events-empty__title">No public upcoming events announced yet</h3>
-                <p className="empl-events-empty__desc">
-                  Confirmed public events will appear here. Planning a private corporate event?
-                  Share your brief with our team.
-                </p>
-              </div>
-              <Link to="/contact?type=general" className="btn btn--primary">
-                Plan With Us
-              </Link>
-            </div>
-          ) : events.length > 0 ? (
-            <div className="events-grid">
-              {events.map((evt) => {
-                const badge = formatEventDateBadge(evt.eventDate);
-                return (
-                  <GlassPanel key={evt.id} as="article" interactive className="event-card">
-                    <div className="event-card__media">
-                      <img
-                        src={resolveImage(evt.coverMediaId, evt.coverFallbackKey || 'hero-gala')}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="event-card__img"
-                      />
-                      <div className="event-card__overlay" aria-hidden="true" />
-                      <div className="event-date-badge" aria-hidden="true">
-                        <div className="event-date-badge__month">{badge.month}</div>
-                        <div className="event-date-badge__day">{badge.day}</div>
-                      </div>
-                    </div>
-                    <div className="event-card__body">
-                      <div className="event-card__badges">
-                        <span className="badge badge--orange">{evt.category || 'Upcoming Event'}</span>
-                      </div>
-                      <h3 className="event-card__title">{evt.title}</h3>
-                      <p className="event-card__summary">{evt.summary}</p>
-                      <div className="event-card__meta">
-                        <div className="event-card__meta-row">
-                          <img
-                            className="event-card__meta-icon"
-                            src="/Time.png"
-                            alt=""
-                            width={20}
-                            height={20}
-                            decoding="async"
-                          />
-                          <span>
-                            {evt.isDemo ? 'Sample date: ' : ''}
-                            <time dateTime={evt.eventDate}>{eventDateLabel(evt.eventDate)}</time>
-                            {evt.eventTime && <> · {evt.eventTime}</>}
-                          </span>
-                        </div>
-                        <div className="event-card__meta-row">
-                          <img
-                            className="event-card__meta-icon event-card__meta-icon--location"
-                            src="/Location.png"
-                            alt=""
-                            width={20}
-                            height={20}
-                            decoding="async"
-                          />
-                          <span>{evt.location}</span>
-                        </div>
-                      </div>
-                      <div className="event-card__footer">
-                        <Link
-                          to={
-                            evt.isDemo
-                              ? '/contact?type=general'
-                              : `/contact?type=booking&event=${encodeURIComponent(evt.id)}`
-                          }
-                          className="btn btn--primary btn--sm"
-                          aria-label={evt.isDemo ? undefined : `Request booking for ${evt.title}`}
-                        >
-                          <span>{evt.isDemo ? 'Plan a similar event' : 'Request Booking'}</span>
-                          <IconArrowRight size={14} className="btn-arrow" />
-                        </Link>
-                      </div>
-                    </div>
-                  </GlassPanel>
-                );
-              })}
-            </div>
-          ) : null}
-        </div>
-      </section>
-
+            
       {/* 5. PURPOSE & CORE VALUES — Full-bleed dark photo band + charcoal cards */}
       <section id="values" className="empl-values" aria-labelledby="purpose-heading">
         <div className="empl-values__bg" aria-hidden="true">
@@ -368,7 +126,7 @@ export const HomePage: React.FC = () => {
                   <h3 className="empl-value-card__title">{val.title}</h3>
                   <p className="empl-value-card__desc">{val.description}</p>
                 </div>
-              );
+);
             })}
           </div>
         </div>
@@ -490,5 +248,5 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
     </>
-  );
+);
 };

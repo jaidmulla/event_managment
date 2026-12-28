@@ -1,18 +1,18 @@
 /* ==========================================================================
    Trance Events & Management — Editorial Design Tokens
    Theme: EMPL-Inspired Alternating White & Dark Photo Editorial (Raleway)
-   Brand Accent: Trance Orange (#F07816)
+   Brand Accent: Trance Orange (#C8A97E)
    ========================================================================== */
 
 :root {
   /* Core Brand Palette */
-  --brand-primary: #F07816;
+  --brand-primary: #C8A97E;
   --brand-primary-hover: #2A2A2A;
-  --brand-accessible: #C45905;
+  --brand-accessible: #163E32;
   --brand-peach: #FFBA85;
   --brand-soft-orange: #FFF2E6;
   --brand-nav-hover: #FFEEBC;
-  --brand-dark: #232933;
+  --brand-dark: #0D2B22;
   --brand-charcoal: #2A2A2A;
 
   /* Neutrals */
@@ -20,7 +20,7 @@
   --surface-frosted: #F6F7F9;
   --surface-ice: #F0F3F6;
   --surface-lavender: #F4F5F7;
-  --surface-dark: #232933;
+  --surface-dark: #0D2B22;
   --surface-dark-card: rgba(24, 28, 34, 0.78);
   --border-silver: #DCDFE4;
   --border-dark: rgba(255, 255, 255, 0.16);
@@ -46,8 +46,8 @@
   --glass-shadow-soft: 0 1px 6px rgba(0, 0, 0, 0.04);
 
   /* Brand Gradients (kept flat/restrained where referenced) */
-  --brand-gradient: linear-gradient(135deg, #F07816 0%, #DC680C 100%);
-  --brand-gradient-rich: linear-gradient(135deg, #F07816 0%, #D96206 100%);
+  --brand-gradient: linear-gradient(135deg, #C8A97E 0%, #DC680C 100%);
+  --brand-gradient-rich: linear-gradient(135deg, #C8A97E 0%, #D96206 100%);
   --ambient-gradient: #FFFFFF;
   --aurora-soft: none;
 
@@ -82,4 +82,23 @@
   --z-drawer: 150;
   --z-modal: 200;
   --z-toast: 300;
+}
+
+:root {
+  --bg-travertine: #F4EFE6;
+  --emerald-deep: #0D2B22;
+  --emerald-mid: #163E32;
+  --gold-champagne: #C8A97E;
+  --font-display: 'Italiana', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+:root {
+  --travertine: #F4EFE6;
+  --emerald-deep: #0D2B22;
+  --emerald-mid: #163E32;
+  --gold: #C8A97E;
+  --sage: #5A6B64;
+  --font-display: 'Italiana', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 }

@@ -21,7 +21,7 @@ export function NotFoundPage() {
         <p>The page you are looking for may have moved or is no longer available.</p>
         <div className="not-found__actions">
           <Link className="not-found__home" to="/">Back to Home</Link>
-          <Link className="not-found__secondary" to="/services">Explore Services</Link>
+          <Link className="not-found__secondary" to="/#services">Explore Services</Link>
         </div>
       </GlassPanel>
     </section>
