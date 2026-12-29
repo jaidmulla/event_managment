@@ -4,7 +4,7 @@ import { useData } from '../context/DataContext';
 import './ServicesPage.css';
 
 export const ServicesPage: React.FC = () => {
-  const { services } = useData();
+  const { services, resolveImage } = useData();
   const visibleServices = services.filter((s: any) => s.published !== false && s.visible !== false);
 
   const [hoveredImg, setHoveredImg] = useState<string | null>(null);
@@ -28,7 +28,7 @@ export const ServicesPage: React.FC = () => {
         <ul className="services-index-list">
           {visibleServices.map((service, index) => {
             const num = String(index + 1).padStart(2, '0');
-            const img = (service as any).coverImage || (service as any).imageUrl || (service as any).image || '/og/hero-poster.jpg';
+            const img = resolveImage(service.coverMediaId, service.coverFallbackKey);
             return (
               <li key={service.id || service.slug}>
                 <Link
