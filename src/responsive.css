@@ -427,3 +427,16 @@ html body #root :has(> .services-index-container) { min-height: 0 !important; he
 @media (max-width: 920px) {
   html body #root .services-index-container { padding-top: 110px !important; padding-bottom: 48px !important; }
 }
+
+/* values-heading-align */
+html body #root #values [data-icon-row] { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px !important; text-align: left !important; }
+html body #root #values [data-icon-row] > * { flex: 0 0 auto !important; width: auto; margin: 0 !important; text-align: left !important; }
+html body #root #values [data-icon-row] :is(h2, h3, h4) { margin: 0 !important; text-align: left !important; }
+
+/* values-heading-grid */
+html body #root #values [data-icon-row][data-icon-row] { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: center !important; column-gap: 16px !important; row-gap: 14px !important; width: 100% !important; min-width: 0 !important; }
+html body #root #values [data-icon-row][data-icon-row] > * { min-width: 0 !important; white-space: normal !important; }
+html body #root #values [data-icon-row][data-icon-row] > :is(p, :has(p), :has(h2, h3, h4)) { grid-column: 1 / -1 !important; width: 100% !important; }
+html body #root #values [data-icon-row][data-icon-row] :has(> img):has(h2, h3, h4) { display: flex !important; align-items: center !important; gap: 16px !important; }
+html body #root #values [data-icon-row][data-icon-row] :is(img, :has(> img):not(:has(h2, h3, h4))) { width: 56px !important; height: 56px !important; min-width: 56px !important; flex: 0 0 56px !important; box-sizing: border-box !important; border-radius: 50% !important; object-fit: contain !important; }
+html body #root #values [data-icon-row][data-icon-row] :has(> img):not(:has(h2, h3, h4)) > img { width: 100% !important; height: 100% !important; min-width: 0 !important; }

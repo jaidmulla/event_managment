@@ -35,3 +35,16 @@ function applyIcons() {
 
 new MutationObserver(applyIcons).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
 applyIcons();
+
+function alignValueHeadings() {
+  document.querySelectorAll<HTMLElement>('#values *').forEach((el) => {
+    const title = (el.textContent ?? '').trim().toLowerCase();
+    if (title !== 'our vision' && title !== 'our mission') return;
+    let row = el.parentElement;
+    while (row && !row.querySelector('img')) row = row.parentElement;
+    if (row && row.querySelectorAll('img').length === 1) row.dataset.iconRow = '';
+  });
+}
+
+new MutationObserver(alignValueHeadings).observe(document.body, { childList: true, subtree: true });
+alignValueHeadings();
