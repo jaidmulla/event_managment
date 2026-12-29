@@ -63,7 +63,7 @@ export const OurServicesShowcase: React.FC = () => {
 
         <div className="trance-services-grid">
           {SERVICES.map((service) => (
-            <article key={service.slug} className="trance-service-card">
+            <article data-hover-card key={service.slug} className="trance-service-card">
               <div>
                 <div className="trance-service-card-top">
                   <span className="trance-service-index">{service.index}</span>

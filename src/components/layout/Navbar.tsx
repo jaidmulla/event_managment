@@ -8,7 +8,6 @@ import {
   createAdminEntryState,
   emptyLogoSequence,
 } from '../../lib/adminRoutes';
-import { TRANCE_LOGO_LIGHT_URL } from '../../lib/mediaAssets';
 import { IconMenu, IconClose } from '../icons/BrandIcons';
 import { InquiryIcon } from '../icons/InquiryIcon';
 import './Navbar.css';
@@ -153,7 +152,7 @@ export function Navbar() {
             onClick={handleLogoClick}
           >
             <img
-              src={TRANCE_LOGO_LIGHT_URL}
+              src="/trance-logo-web.webp"
               alt="Trance Events and Management"
               className="navbar-brand__img"
             />
@@ -161,7 +160,7 @@ export function Navbar() {
 
           {!compact && (
             <nav className="navbar-links" aria-label="Primary navigation">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => {
                 const isActive = item.id === active;
                 return (
                   <Link
@@ -224,7 +223,7 @@ export function Navbar() {
             aria-label="Mobile navigation"
             hidden={!menuOpen}
           >
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => (
               <Link
                 key={item.id}
                 to={item.to}

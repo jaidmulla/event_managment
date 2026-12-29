@@ -1,3 +1,4 @@
+import { HeroHeadline } from '../components/HeroHeadline';
 import { AboutSection } from '../components/sections/AboutSection';
 import { OurServicesShowcase } from '../components/sections/OurServicesShowcase';
 import { UpcomingExperiencesSection } from '../components/sections/UpcomingExperiencesSection';
@@ -48,7 +49,7 @@ export const HomePage: React.FC = () => {
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow-dark">Trance Events &amp; Management</p>
-          <h1 className="hero-title">Architectural Venues &amp; Unforgettable Galas</h1>
+          <HeroHeadline />
           <p className="hero-subtitle">
             Luxury hotel management, bespoke weddings, corporate summits, and grand galas curated with calm architectural precision.
           </p>
@@ -84,12 +85,10 @@ export const HomePage: React.FC = () => {
           <span className="empl-bar" aria-hidden="true" />
           <span className="eyebrow empl-eyebrow empl-eyebrow--light">
             <SectionBadgeIcon section="values" />
-            <span>Purpose &amp; Principles</span>
+            <span data-values-label>Purpose &amp; Principles</span>
           </span>
-          <h2 id="purpose-heading" className="section-heading section-heading--light empl-stacked">
-            Vision &amp;{' '}
-            <br />
-            Values
+          <h2 data-values-title id="purpose-heading" className="section-heading section-heading--light empl-stacked">
+            Vision &amp;{' '}{' '}Values
           </h2>
 
           <div className="empl-statements">
