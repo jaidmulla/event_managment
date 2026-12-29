@@ -290,27 +290,15 @@ html body #root #about .trance-about-btn-secondary { background: #fff !important
   html body #root #about .trance-about-stat-lbl { font-size: 0.65rem !important; }
 }
 
-/* mobile-rhythm-stack */
-@media (max-width: 760px) {
-  html body #root section#upcoming-experiences { height: auto !important; min-height: 0 !important; }
-  html body #root section#upcoming-experiences .trance-rhythm-sticky { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 48px 20px !important; }
-  html body #root section#upcoming-experiences .trance-rhythm-grid { display: flex !important; flex-direction: column !important; gap: 0 !important; height: auto !important; }
-  html body #root section#upcoming-experiences :is(.trance-rhythm-media-col, .trance-rhythm-copy-col) { display: contents !important; }
-  html body #root section#upcoming-experiences :is(.trance-rhythm-photo, .trance-rhythm-chapter) { position: static !important; opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
-  html body #root section#upcoming-experiences .trance-rhythm-photo { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover !important; margin: 0 0 14px !important; }
-  html body #root section#upcoming-experiences .trance-rhythm-chapter { margin: 0 0 36px !important; text-align: center; }
-  html body #root section#upcoming-experiences .trance-rhythm-dots { display: none !important; }
-  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(1) { order: 1; }
-  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(1) { order: 2; }
-  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(2) { order: 3; }
-  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(2) { order: 4; }
-  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(3) { order: 5; }
-  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(3) { order: 6; }
-  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(4) { order: 7; }
-  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(4) { order: 8; }
-}
 
 /* mobile-hero-sharp */
 @media (max-width: 760px) {
   html body #root #hero #heroVideo { transform: none !important; filter: none !important; object-fit: cover !important; object-position: center !important; }
+}
+
+/* mobile-rhythm-animated */
+@media (max-width: 760px) {
+  html body #root #upcoming-experiences .trance-rhythm-sticky { position: sticky !important; top: 0 !important; height: 100svh !important; overflow: hidden !important; padding: 92px 20px 28px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-grid { flex: 1 1 auto !important; min-height: 0 !important; }
+  html body #root #upcoming-experiences .trance-rhythm-media-col { flex: 1 1 0 !important; height: auto !important; min-height: 140px !important; max-height: 60svh !important; }
 }
