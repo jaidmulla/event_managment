@@ -219,3 +219,7 @@
     gap: 1.25rem;
   }
 }
+
+/* heading-left-layout */
+.trance-about .trance-about-inner { align-items: start; }
+.trance-about .about-heading-left { margin-bottom: 1.75rem; }

@@ -229,7 +229,7 @@ const SpecularButton: React.FC<SpecularButtonProps> = (props) => {
     tintOpacity,
     blur = 10,
     textColor,
-    lineColor = '#ce5411',
+    lineColor = '#F07816',
     baseColor,
     intensity = 1,
     idleIntensity = 0.35,

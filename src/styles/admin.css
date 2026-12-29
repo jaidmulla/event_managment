@@ -327,7 +327,7 @@
   .admin-menu-btn {
     display: inline-grid; place-items: center; flex: 0 0 44px;
     width: 44px !important; height: 44px !important; min-width: 44px;
-    border-radius: 11px; padding: 0; color: #963d0b;
+    border-radius: 11px; padding: 0; color: #F07816;
     background: #fff1e5; border: 1px solid #f7cfac; cursor: pointer; touch-action: manipulation;
   }
   .admin-menu-btn:focus-visible { outline: 2px solid var(--brand-accessible); outline-offset: 2px; }

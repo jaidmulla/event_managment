@@ -8,8 +8,8 @@ h1, h2, h3, p, a { overflow-wrap: break-word; }
 
 /* orange-service-cards */
 .trance-services-showcase .trance-service-card:is(:hover, :focus-within) {
-  background: #c4540a !important;
-  border-color: #c4540a !important;
+  background: #F07816 !important;
+  border-color: #F07816 !important;
 }
 .trance-services-showcase .trance-service-card:is(:hover, :focus-within) * {
   color: #fff !important;
@@ -21,24 +21,24 @@ h1, h2, h3, p, a { overflow-wrap: break-word; }
 
 /* contact-enhance */
 .empl-contact { background: linear-gradient(160deg, #fff 55%, #fff3e8) !important; }
-.empl-contact .empl-bar { background: #ea6c12 !important; width: 72px; height: 5px; border-radius: 9px; }
-.empl-contact .empl-tag { background: #c4540a !important; color: #fff !important; border-radius: 99px; padding: 5px 14px; }
-.empl-contact__city { color: #a94708 !important; }
+.empl-contact .empl-bar { background: #F07816 !important; width: 72px; height: 5px; border-radius: 9px; }
+.empl-contact .empl-tag { background: #F07816 !important; color: #fff !important; border-radius: 99px; padding: 5px 14px; }
+.empl-contact__city { color: #F07816 !important; }
 
 .empl-contact__direct { gap: 12px !important; }
-.empl-contact__direct-item { padding: 10px 16px; background: #fff; border: 1px solid #fbd7b5; border-radius: 99px; box-shadow: 0 4px 14px rgb(196 84 10 / .08); }
+.empl-contact__direct-item { padding: 10px 16px; background: #fff; border: 1px solid #fbd7b5; border-radius: 99px; box-shadow: 0 4px 14px rgb(240 120 22 / .08); }
 
-.empl-contact__details > div { padding: 18px; background: #fff; border: 1px solid #fbd7b5; border-radius: 16px; box-shadow: 0 8px 24px rgb(196 84 10 / .08); }
+.empl-contact__details > div { padding: 18px; background: #fff; border: 1px solid #fbd7b5; border-radius: 16px; box-shadow: 0 8px 24px rgb(240 120 22 / .08); }
 
-.empl-contact__block-cta { background: linear-gradient(120deg, #a94708, #d9610c) !important; border-radius: 18px !important; box-shadow: 0 14px 30px rgb(196 84 10 / .3); transition: transform .25s, box-shadow .25s; }
-.empl-contact__block-cta:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgb(196 84 10 / .4); }
+.empl-contact__block-cta { background: linear-gradient(120deg, #F07816, #F07816) !important; border-radius: 18px !important; box-shadow: 0 14px 30px rgb(240 120 22 / .3); transition: transform .25s, box-shadow .25s; }
+.empl-contact__block-cta:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgb(240 120 22 / .4); }
 
 .empl-contact__map { border: 1px solid #fbd7b5 !important; border-radius: 18px; box-shadow: 0 14px 30px rgb(0 0 0 / .1); }
 
 .empl-contact__actions .btn { border-radius: 99px !important; min-height: 48px; transition: transform .2s; }
 .empl-contact__actions .btn:hover { transform: translateY(-2px); }
-.empl-contact__actions .btn--primary { background: #c4540a !important; border-color: #c4540a !important; color: #fff !important; }
-.empl-contact__actions .btn--glass { background: #fff !important; border: 2px solid #c4540a !important; color: #a94708 !important; }
+.empl-contact__actions .btn--primary { background: #F07816 !important; border-color: #F07816 !important; color: #fff !important; }
+.empl-contact__actions .btn--glass { background: #fff !important; border: 2px solid #F07816 !important; color: #F07816 !important; }
 
 /* half-hero */
 [data-half-hero] { min-height: 50vh !important; height: auto !important; padding-top: 130px !important; padding-bottom: 40px !important; }
@@ -60,7 +60,7 @@ html body #root section.contact-page-hero[data-half-hero] :is(.container, .page-
 
 /* orange-contact-hero */
 html body #root section.contact-page-hero {
-  background: linear-gradient(135deg, #9a3e07, #c4540a 55%, #dd6b12) !important;
+  background: linear-gradient(135deg, #F07816, #F07816 55%, #F07816) !important;
 }
 html body #root section.contact-page-hero::before,
 html body #root section.contact-page-hero::after {
@@ -108,7 +108,7 @@ html body :disabled { cursor: not-allowed !important; }
 /* gallery-gap */
 html body #root [data-gap-fix] { padding-top: 40px !important; margin-top: 0 !important; min-height: 0 !important; }
 html body #root :has(+ [data-gap-fix]) { padding-bottom: 24px !important; margin-bottom: 0 !important; min-height: 0 !important; }
-html body #root [data-gap-label] { color: #c4540a !important; text-shadow: none !important; }
+html body #root [data-gap-label] { color: #F07816 !important; text-shadow: none !important; }
 
 /* service-half-hero */
 html body #root [data-service-hero][data-service-hero] { min-height: 50vh !important; height: auto !important; max-height: none !important; padding-top: 105px !important; padding-bottom: 24px !important; }
@@ -156,4 +156,78 @@ img, video, iframe { max-width: 100%; }
     max-height: calc(100svh - 120px); overflow-y: auto;
   }
   html body #root header.navbar-editorial #mobile-navigation a { display: flex !important; align-items: center; min-height: 46px; padding: 0 16px !important; border-radius: 14px !important; white-space: nowrap; }
+}
+
+/* home-nav-reveal */
+html body #root .navbar-wrap header.navbar-editorial {
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, visibility .55s !important;
+}
+html body #root .navbar-wrap.nav-at-top header.navbar-editorial {
+  transform: translate(-50%, -140%) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #root .navbar-wrap header.navbar-editorial { transition: none !important; }
+}
+
+/* mobile-text-fix */
+@media (max-width: 640px) {
+  html body #root #values :is(h3, h4, [class*="title"]) {
+    display: block !important;
+    width: 100% !important;
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: center !important;
+    position: static !important;
+    transform: none !important;
+  }
+  html body #root :is(h1, h2, h3, h4, p, li, a) { overflow-wrap: break-word; }
+  html body #root :is(h1, h2) { max-width: 100% !important; white-space: normal !important; }
+}
+
+/* mobile-rhythm-fix */
+@media (max-width: 760px) {
+  html body #root #upcoming-experiences .trance-rhythm-sticky { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; padding: 96px 20px 16px !important; box-sizing: border-box; }
+  html body #root #upcoming-experiences .rhythm-header { margin: 0 auto 14px !important; }
+  html body #root #upcoming-experiences .rhythm-heading { font-size: 1.75rem !important; line-height: 1.15 !important; margin: 4px 0 0 !important; }
+  html body #root #upcoming-experiences .trance-rhythm-grid { display: flex !important; flex-direction: column !important; flex: 1; gap: 16px !important; width: 100%; min-height: 0; }
+  html body #root #upcoming-experiences .trance-rhythm-media-col { position: relative !important; flex: 0 0 28svh !important; height: 28svh !important; min-height: 0 !important; width: 100% !important; }
+  html body #root #upcoming-experiences .trance-rhythm-photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; }
+  html body #root #upcoming-experiences .trance-rhythm-copy-col { position: relative !important; flex: 1; width: 100% !important; min-height: 0 !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter { position: absolute !important; inset: 0 0 auto !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter h3 { font-size: 1.5rem !important; line-height: 1.2 !important; margin: 0 0 8px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter p { font-size: 0.95rem !important; line-height: 1.55 !important; margin: 0 !important; }
+}
+
+/* small-pune-badge */
+@media (max-width: 760px) {
+  html body #root #about .trance-about-stat {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    left: 10px !important;
+    bottom: 10px !important;
+    width: auto !important;
+    max-width: calc(100% - 20px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    transform: none !important;
+  }
+  html body #root #about .trance-about-stat-val { font-size: 1.05rem !important; line-height: 1.1 !important; }
+  html body #root #about .trance-about-stat-lbl { font-size: 0.55rem !important; letter-spacing: 0.1em !important; line-height: 1.3 !important; }
+}
+
+/* nav-stays-visible */
+html body #root .navbar-wrap:not(.nav-at-top) header.navbar-editorial {
+  transform: translate(-50%, 0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }

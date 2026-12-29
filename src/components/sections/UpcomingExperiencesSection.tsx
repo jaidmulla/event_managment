@@ -120,7 +120,7 @@ export const UpcomingExperiencesSection: React.FC = () => {
         if (dot) {
           const active = w > 0.5;
           dot.style.width = active ? '48px' : '28px';
-          dot.style.backgroundColor = active ? '#C96F4A' : 'rgba(26, 36, 33, 0.18)';
+          dot.style.backgroundColor = active ? '#F07816' : 'rgba(26, 36, 33, 0.18)';
         }
       }
     };

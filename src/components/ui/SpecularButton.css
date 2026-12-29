@@ -38,7 +38,7 @@
 
 .specular-button:hover:not(:disabled):not([aria-disabled='true']) {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px -12px rgba(206, 84, 17, 0.32);
+  box-shadow: 0 16px 32px -12px rgba(240, 120, 22, 0.32);
 }
 
 .specular-button:active:not(:disabled):not([aria-disabled='true']) {

@@ -41,6 +41,10 @@ export function Navbar() {
   }, []);
 
   const [scrolled, setScrolled] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (scrolled || !home) setRevealed(true);
+  }, [scrolled, home]);
   const [section, setSection] = useState('home');
   const [compact, setCompact] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(max-width: 920px)').matches
@@ -139,7 +143,7 @@ export function Navbar() {
   const solidBar = scrolled || !home || menuOpen;
 
   return (
-    <div className={`navbar-wrap${solidBar ? ' is-scrolled' : ''}`}>
+    <div className={`navbar-wrap${solidBar ? ' is-scrolled' : ''}${home && !revealed && !menuOpen ? ' nav-at-top' : ''}`}>
       <header ref={headerRef} className={`navbar-editorial trance-nav-auto ${navHidden ? "trance-nav-auto--hidden" : ""}`} aria-label="Trance Events website header">
         <div className="navbar-editorial__inner">
           <Link

@@ -33,7 +33,7 @@ export function UpcomingEventsSection() {
               <article key={event.id} style={{ background: "#fff", color: "#172128", borderRadius: 20, overflow: "hidden", boxShadow: "0 12px 32px rgba(23,33,40,0.08)" }}>
                 <img src={resolveImage(event.coverMediaId)} alt={event.title} loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", display: "block" }} />
                 <div style={{ padding: "1.5rem" }}>
-                  <p style={{ color: "#C4540A", fontWeight: 700, fontSize: "0.85rem", margin: 0 }}>
+                  <p style={{ color: "#F07816", fontWeight: 700, fontSize: "0.85rem", margin: 0 }}>
                     {formatDate(event.eventDate)} · {event.eventTime} IST
                   </p>
                   <h3 style={{ color: "#172128", margin: "0.5rem 0" }}>{event.title}</h3>

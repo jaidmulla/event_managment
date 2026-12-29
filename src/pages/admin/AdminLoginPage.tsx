@@ -175,7 +175,7 @@ export function AdminLoginPage() {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F07816] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#F07816]/25 transition hover:bg-[#D4660E] active:scale-[0.99]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F07816] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#F07816]/25 transition hover:bg-[#F07816] active:scale-[0.99]"
               >
                 <LockIcon />
                 Sign In

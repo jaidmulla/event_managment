@@ -25,6 +25,12 @@ export const AboutSection: React.FC = () => {
     <section id="about" className="trance-about" aria-labelledby="about-heading">
       <div className="trance-about-inner">
         <div className="trance-about-media">
+          <div className="about-heading-left">
+          <p className="trance-about-eyebrow">About Trance Events &amp; Management</p>
+          <h2 id="about-heading" className="trance-about-title">
+            Who <em>We Are</em>
+          </h2>
+          </div>
           <div className="trance-about-frame">
             <img
               src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80"
@@ -38,10 +44,6 @@ export const AboutSection: React.FC = () => {
         </div>
 
         <div className="trance-about-content">
-          <p className="trance-about-eyebrow">About Trance Events &amp; Management</p>
-          <h2 id="about-heading" className="trance-about-title">
-            Who <em>We Are</em>
-          </h2>
           <p className="trance-about-lead">
             Strategic consultancy meets refined event execution.
           </p>

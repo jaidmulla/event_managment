@@ -46,8 +46,8 @@
   --glass-shadow-soft: 0 1px 6px rgba(0, 0, 0, 0.04);
 
   /* Brand Gradients (kept flat/restrained where referenced) */
-  --brand-gradient: linear-gradient(135deg, #C8A97E 0%, #DC680C 100%);
-  --brand-gradient-rich: linear-gradient(135deg, #C8A97E 0%, #D96206 100%);
+  --brand-gradient: linear-gradient(135deg, #C8A97E 0%, #F07816 100%);
+  --brand-gradient-rich: linear-gradient(135deg, #C8A97E 0%, #F07816 100%);
   --ambient-gradient: #FFFFFF;
   --aurora-soft: none;
 

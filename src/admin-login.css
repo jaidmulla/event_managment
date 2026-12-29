@@ -20,19 +20,19 @@ html[data-al-login] {
   & #root :is([data-al-wrap] > *) { order: 5; }
   & [data-al] { margin: 0; }
 
-  & #root [data-al="back"] { order: 1; display: flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 20px; color: #ea6c0a; text-decoration: none; background: none; border: 0; cursor: pointer; }
+  & #root [data-al="back"] { order: 1; display: flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 20px; color: #F07816; text-decoration: none; background: none; border: 0; cursor: pointer; }
   & #root [data-al="signin"] { order: 2; padding-top: 24px; border-top: 1px solid #e7e0d8; font-size: 30px; font-weight: 800; line-height: 1.2; color: #18222c; }
   & #root [data-al="auth"] { order: 3; margin: 4px 0 18px; }
   & #root :is([data-al="note"], [data-al="note-title"]) { order: 4; }
-  & #root [data-al="note"], & #root [data-al="note-text"] { margin-bottom: 18px; padding: 12px 16px; font-size: 14px; color: #8a3b0c; background: #ffe8d1; border: 1px solid #fdc998; border-radius: 12px; }
+  & #root [data-al="note"], & #root [data-al="note-text"] { margin-bottom: 18px; padding: 12px 16px; font-size: 14px; color: #F07816; background: #ffe8d1; border: 1px solid #fdc998; border-radius: 12px; }
   & [data-al="note"] * { margin: 0; }
   & [data-al="note"] > :first-child { font-weight: 700; }
 
   & #root :is([data-al="badge"], [data-al="title"], [data-al="desc"]) { position: absolute; left: 32px; width: calc(50% - 64px); text-align: center; }
-  & #root [data-al="badge"] { top: 360px; left: 25%; transform: translateX(-50%); width: max-content; display: flex; align-items: center; gap: 8px; padding: 6px 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fb8a24; border: 1px solid #a8591f; border-radius: 99px; }
+  & #root [data-al="badge"] { top: 360px; left: 25%; transform: translateX(-50%); width: max-content; display: flex; align-items: center; gap: 8px; padding: 6px 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #F07816; border: 1px solid #F07816; border-radius: 99px; }
   & [data-al="badge"] * { margin: 0; }
   & #root [data-al="title"] { top: 420px; font-size: 30px; font-weight: 800; line-height: 1.2; color: #fff; }
-  & [data-al="title"] span { color: #fb7a14; }
+  & [data-al="title"] span { color: #F07816; }
   & #root [data-al="desc"] { top: 505px; font-size: 15px; color: #cfc7c0; }
 
   & svg { width: 18px; height: 18px; flex-shrink: 0; }
@@ -42,12 +42,12 @@ html[data-al-login] {
   & input { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 16px 0 46px; font: inherit; font-size: 16px; color: #111827; background: #fff no-repeat 16px center / 18px; border: 1px solid #ddd5cc; border-radius: 12px; }
   & input[type="email"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m2 7 10 7 10-7'/%3E%3C/svg%3E"); }
   & input:has(+ button) { padding-right: 52px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
-  & input:focus { outline: none; border-color: #fb7a14; box-shadow: 0 0 0 4px rgb(251 122 20 / .2); }
+  & input:focus { outline: none; border-color: #F07816; box-shadow: 0 0 0 4px rgb(240 120 22 / .2); }
   & :has(> input + button) { position: relative; display: block; }
   & input + button { position: absolute; right: 4px; bottom: 4px; width: 40px; height: 40px; display: grid; place-items: center; color: #78716c; background: none; border: 0; border-radius: 10px; cursor: pointer; }
-  & button[type="submit"] { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; margin-top: 22px; font: inherit; font-weight: 700; color: #1c1917; background: linear-gradient(90deg, #fb7a14, #ee7410); border: 0; border-radius: 12px; cursor: pointer; }
+  & button[type="submit"] { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; margin-top: 22px; font: inherit; font-weight: 700; color: #1c1917; background: linear-gradient(90deg, #F07816, #F07816); border: 0; border-radius: 12px; cursor: pointer; }
   & button[type="submit"]:hover { filter: brightness(1.08); }
-  & :is(a, button):focus-visible { outline: 3px solid #9a3412; outline-offset: 2px; }
+  & :is(a, button):focus-visible { outline: 3px solid #F07816; outline-offset: 2px; }
 
   & #root::after { content: "Trance Events & Management Studio • Secure Admin Portal"; order: 9; margin-top: 24px; padding-top: 18px; border-top: 1px solid #e7e0d8; font-size: 12px; text-align: center; }
 }
@@ -56,7 +56,7 @@ html[data-al-login] {
 
 @media (max-width: 900px) {
   html[data-al-login] #root { padding: 24px; min-height: 0; background: #faf6f0; }
-  html[data-al-login] #root :is([data-al="badge"], [data-al="title"], [data-al="desc"]) { position: static; transform: none; width: auto; order: 1; color: #9a3412; margin-bottom: 10px; }
+  html[data-al-login] #root :is([data-al="badge"], [data-al="title"], [data-al="desc"]) { position: static; transform: none; width: auto; order: 1; color: #F07816; margin-bottom: 10px; }
   html[data-al-login] #root::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html[data-al-login] #root { animation: none; } }

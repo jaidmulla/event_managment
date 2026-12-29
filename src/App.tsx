@@ -31,7 +31,7 @@ function ScrollToHash() {
     let tries = 0;
     let timer = 0;
     const go = () => {
-      const target = document.getElementById(hash.slice(1));
+      const target = document.getElementById(hash === '#events' ? 'upcoming-events' : hash.slice(1));
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       else if (tries++ < 20) timer = window.setTimeout(go, 100);
     };
