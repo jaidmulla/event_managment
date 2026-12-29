@@ -231,3 +231,81 @@ html body #root .navbar-wrap:not(.nav-at-top) header.navbar-editorial {
   visibility: visible !important;
   pointer-events: auto !important;
 }
+
+/* mobile-rhythm-center */
+@media (max-width: 760px) {
+  html body #root #upcoming-experiences .trance-rhythm-sticky { justify-content: center !important; padding-top: 84px !important; padding-bottom: 36px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-grid { flex: 0 0 auto !important; }
+  html body #root #upcoming-experiences .trance-rhythm-media-col { flex: 0 0 auto !important; height: clamp(180px, 34svh, 560px) !important; }
+  html body #root #upcoming-experiences .trance-rhythm-copy-col { flex: 0 0 auto !important; height: 260px !important; }
+  html body #root #upcoming-experiences .rhythm-heading { font-size: clamp(1.75rem, 6vw, 2.5rem) !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter h3 { font-size: clamp(1.45rem, 5vw, 2rem) !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter p { font-size: clamp(0.95rem, 2.8vw, 1.15rem) !important; }
+}
+
+/* mobile-rhythm-bigtext */
+@media (max-width: 760px) {
+  html body #root #upcoming-experiences .rhythm-eyebrow { font-size: 0.8rem !important; }
+  html body #root #upcoming-experiences .rhythm-heading { font-size: clamp(2.1rem, 7.5vw, 3.2rem) !important; text-align: center !important; }
+  html body #root #upcoming-experiences .trance-rhythm-copy-col { height: 320px !important; text-align: center !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter h3 { font-size: clamp(1.7rem, 6vw, 2.5rem) !important; font-weight: 500 !important; line-height: 1.2 !important; color: #172128 !important; margin-bottom: 12px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter p { font-size: clamp(1.1rem, 3.4vw, 1.35rem) !important; line-height: 1.6 !important; color: #2f3a40 !important; max-width: 34rem; margin: 0 auto !important; }
+}
+@media (max-width: 760px) and (max-height: 800px) {
+  html body #root #upcoming-experiences .trance-rhythm-media-col { height: 25svh !important; }
+  html body #root #upcoming-experiences .rhythm-heading { font-size: 1.9rem !important; }
+  html body #root #upcoming-experiences .trance-rhythm-copy-col { height: 290px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter h3 { font-size: 1.55rem !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter p { font-size: 1.05rem !important; }
+}
+
+/* phone-text-balance */
+@media (max-width: 760px) {
+  html body #root h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem) !important; line-height: 1.15 !important; }
+  html body #root h2 { font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.2 !important; }
+  html body #root section.contact-page-hero .page-hero__title { font-size: clamp(2.2rem, 11vw, 3.2rem) !important; }
+
+  html body #root #upcoming-experiences .rhythm-eyebrow { font-size: 0.7rem !important; }
+  html body #root #upcoming-experiences .rhythm-heading { font-size: clamp(1.5rem, 6.5vw, 2.2rem) !important; }
+  html body #root #upcoming-experiences .trance-rhythm-media-col { height: clamp(150px, 28svh, 460px) !important; }
+  html body #root #upcoming-experiences .trance-rhythm-copy-col { height: 230px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter h3 { font-size: clamp(1.2rem, 5.2vw, 1.8rem) !important; margin-bottom: 8px !important; }
+  html body #root #upcoming-experiences .trance-rhythm-chapter p { font-size: clamp(0.9rem, 3.7vw, 1.1rem) !important; line-height: 1.5 !important; }
+}
+
+/* about-readable */
+html body #root #about :is(.trance-about-lead, .trance-about-copy, .trance-about-pillar-num, .trance-about-pillar-title, .trance-about-pillar-desc) { color: #17212E !important; opacity: 1 !important; }
+html body #root #about .trance-about-btn-primary { background: #17212E !important; border-color: #17212E !important; color: #fff !important; }
+html body #root #about .trance-about-btn-secondary { background: #fff !important; border-color: #fff !important; color: #17212E !important; }
+
+@media (max-width: 760px) {
+  html body #root #about .trance-about-lead { font-size: 1.45rem !important; line-height: 1.35 !important; }
+  html body #root #about .trance-about-copy { font-size: 1.08rem !important; line-height: 1.7 !important; }
+  html body #root #about .trance-about-pillars { grid-template-columns: 1fr !important; }
+  html body #root #about .trance-about-pillar-num { font-size: 1rem !important; font-weight: 700 !important; }
+  html body #root #about .trance-about-pillar-title { font-size: 1.2rem !important; }
+  html body #root #about .trance-about-pillar-desc { font-size: 1rem !important; line-height: 1.6 !important; }
+  html body #root #about :is(.trance-about-btn-primary, .trance-about-btn-secondary) { font-size: 0.85rem !important; min-height: 48px; }
+  html body #root #about .trance-about-stat-val { font-size: 1.25rem !important; }
+  html body #root #about .trance-about-stat-lbl { font-size: 0.65rem !important; }
+}
+
+/* mobile-rhythm-stack */
+@media (max-width: 760px) {
+  html body #root section#upcoming-experiences { height: auto !important; min-height: 0 !important; }
+  html body #root section#upcoming-experiences .trance-rhythm-sticky { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 48px 20px !important; }
+  html body #root section#upcoming-experiences .trance-rhythm-grid { display: flex !important; flex-direction: column !important; gap: 0 !important; height: auto !important; }
+  html body #root section#upcoming-experiences :is(.trance-rhythm-media-col, .trance-rhythm-copy-col) { display: contents !important; }
+  html body #root section#upcoming-experiences :is(.trance-rhythm-photo, .trance-rhythm-chapter) { position: static !important; opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+  html body #root section#upcoming-experiences .trance-rhythm-photo { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover !important; margin: 0 0 14px !important; }
+  html body #root section#upcoming-experiences .trance-rhythm-chapter { margin: 0 0 36px !important; text-align: center; }
+  html body #root section#upcoming-experiences .trance-rhythm-dots { display: none !important; }
+  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(1) { order: 1; }
+  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(1) { order: 2; }
+  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(2) { order: 3; }
+  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(2) { order: 4; }
+  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(3) { order: 5; }
+  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(3) { order: 6; }
+  html body #root section#upcoming-experiences .trance-rhythm-photo:nth-child(4) { order: 7; }
+  html body #root section#upcoming-experiences .trance-rhythm-chapter:nth-child(4) { order: 8; }
+}
