@@ -48,3 +48,23 @@ function alignValueHeadings() {
 
 new MutationObserver(alignValueHeadings).observe(document.body, { childList: true, subtree: true });
 alignValueHeadings();
+
+function pinValueHeadings() {
+  const set = (el: HTMLElement, styles: Record<string, string>) =>
+    Object.entries(styles).forEach(([name, value]) => el.style.setProperty(name, value, 'important'));
+
+  document.querySelectorAll<HTMLElement>('#values :is(h2, h3, h4, h5)').forEach((heading) => {
+    const title = (heading.textContent ?? '').trim().toLowerCase();
+    if (title !== 'our vision' && title !== 'our mission') return;
+    let el: HTMLElement | null = heading;
+    while (el && !el.querySelector('img')) {
+      set(el, { 'text-align': 'left', 'justify-self': 'start', 'justify-content': 'flex-start', flex: '0 0 auto', width: 'auto', margin: '0', padding: '0' });
+      el = el.parentElement;
+    }
+    if (!el || el.querySelectorAll('img').length !== 1) return;
+    set(el, { 'justify-content': 'flex-start', 'column-gap': '16px', 'grid-template-columns': 'auto minmax(0, 1fr)', 'text-align': 'left' });
+  });
+}
+
+new MutationObserver(pinValueHeadings).observe(document.body, { childList: true, subtree: true });
+pinValueHeadings();
