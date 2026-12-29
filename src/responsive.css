@@ -420,3 +420,10 @@ html { scroll-padding-top: 0 !important; }
 html body #root main { padding-top: 0 !important; margin-top: 0 !important; border-top: 0 !important; }
 html body #root main > :first-child { margin-top: 0 !important; border-top: 0 !important; }
 html body #root :is(#about, #home-services, #upcoming-experiences, #upcoming-events, #values, #home-contact) { scroll-margin-top: 0 !important; }
+
+/* services-page-spacing */
+html body #root .services-index-container { padding-top: 130px !important; padding-bottom: 72px !important; min-height: 0 !important; height: auto !important; }
+html body #root :has(> .services-index-container) { min-height: 0 !important; height: auto !important; padding-bottom: 0 !important; }
+@media (max-width: 920px) {
+  html body #root .services-index-container { padding-top: 110px !important; padding-bottom: 48px !important; }
+}
