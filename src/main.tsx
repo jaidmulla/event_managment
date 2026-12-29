@@ -100,3 +100,5 @@ if (typeof window !== 'undefined') {
     }, 4800);
   }
 }
+
+import './valuesIcons';
