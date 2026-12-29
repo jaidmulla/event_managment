@@ -407,3 +407,16 @@ html body #root [data-hover-card]:is(:hover, :focus-within, :focus-visible, :act
 html body #root [data-hover-card]:is([href*="gift" i], :has([href*="gift" i]))::before { background-image: linear-gradient(rgba(23,33,46,.55), rgba(23,33,46,.75)), url('/service-gifts.jpg'); }
 html body #root [data-hover-card]:is([href*="artist" i], :has([href*="artist" i]))::before { background-image: linear-gradient(rgba(23,33,46,.55), rgba(23,33,46,.75)), url('/service-artist.jpg'); }
 html body #root [data-hover-card]:is([href*="promo" i], :has([href*="promo" i]))::before { background-image: linear-gradient(rgba(23,33,46,.55), rgba(23,33,46,.75)), url('/service-promotions.jpg'); }
+
+/* navbar-float */
+@media (min-width: 921px) {
+  html body #root .navbar-wrap { position: fixed !important; top: 10px !important; height: auto !important; min-height: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; z-index: 1000 !important; pointer-events: none; }
+  html body #root .navbar-wrap:not(.nav-at-top) header.navbar-editorial { pointer-events: auto; top: 0 !important; margin-top: 0 !important; }
+}
+
+/* no-top-strip */
+html, html body, html body #root { background-color: #F4EFE6 !important; margin-top: 0 !important; padding-top: 0 !important; }
+html { scroll-padding-top: 0 !important; }
+html body #root main { padding-top: 0 !important; margin-top: 0 !important; border-top: 0 !important; }
+html body #root main > :first-child { margin-top: 0 !important; border-top: 0 !important; }
+html body #root :is(#about, #home-services, #upcoming-experiences, #upcoming-events, #values, #home-contact) { scroll-margin-top: 0 !important; }
