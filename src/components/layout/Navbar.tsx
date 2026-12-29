@@ -1,3 +1,4 @@
+import { useScrollDirection } from "../../hooks/useScrollDirection";
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -16,13 +17,14 @@ type NavItem = { id: string; label: string; to: string; section?: string };
 const NAV_ITEMS: readonly NavItem[] = [
   { id: 'home', label: 'Home', to: '/' },
   { id: 'about', label: 'About Us', to: '/#about', section: 'about' },
-  { id: 'services', label: 'Services', to: '/services', section: 'home-services' },
+  { id: 'services', label: 'Services', to: '/services', section: '' },
   { id: 'events', label: 'Events', to: '/#upcoming-events', section: 'upcoming-events' },
   { id: 'values', label: 'Values', to: '/#values', section: 'values' },
   { id: 'contact', label: 'Contact', to: '/contact', section: 'home-contact' },
 ];
 
 export function Navbar() {
+  const { hidden: navHidden } = useScrollDirection(8);
   const { pathname, key } = useLocation();
   const home = pathname === '/';
   const navigate = useNavigate();
@@ -88,7 +90,7 @@ export function Navbar() {
       setScrolled(window.scrollY > 40);
       if (!home) return;
       const header = document.querySelector('header.navbar-editorial');
-      const cutoff = (header?.getBoundingClientRect().bottom ?? 92) + 80;
+      const cutoff = Math.max(header?.getBoundingClientRect().bottom ?? 92, 92) + 80;
       let current = 'home';
       for (const item of NAV_ITEMS) {
         if (!item.section) continue;
@@ -138,7 +140,7 @@ export function Navbar() {
 
   return (
     <div className={`navbar-wrap${solidBar ? ' is-scrolled' : ''}`}>
-      <header ref={headerRef} className="navbar-editorial" aria-label="Trance Events website header">
+      <header ref={headerRef} className={`navbar-editorial trance-nav-auto ${navHidden ? "trance-nav-auto--hidden" : ""}`} aria-label="Trance Events website header">
         <div className="navbar-editorial__inner">
           <Link
             to="/"

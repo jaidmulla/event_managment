@@ -86,8 +86,8 @@
 
 :root {
   --bg-travertine: #F4EFE6;
-  --emerald-deep: #0D2B22;
-  --emerald-mid: #163E32;
+  --brand-orange-deep: #0D2B22;
+  --brand-orange-mid: #163E32;
   --gold-champagne: #C8A97E;
   --font-display: 'Italiana', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -95,8 +95,8 @@
 
 :root {
   --travertine: #F4EFE6;
-  --emerald-deep: #0D2B22;
-  --emerald-mid: #163E32;
+  --brand-orange-deep: #0D2B22;
+  --brand-orange-mid: #163E32;
   --gold: #C8A97E;
   --sage: #5A6B64;
   --font-display: 'Italiana', Georgia, serif;

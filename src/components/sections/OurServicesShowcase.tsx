@@ -43,7 +43,8 @@ const SERVICES = [
 export const OurServicesShowcase: React.FC = () => {
   return (
     <section
-      id="services"
+      id="home-services"
+      style={{ scrollMarginTop: 110 }}
       className="trance-services-showcase"
       aria-labelledby="our-services-heading"
     >

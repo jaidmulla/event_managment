@@ -7,7 +7,6 @@ import { deleteService, saveMediaDocument, saveService } from '../../lib/reposit
 import { SERVICE_VIDEO_PRESETS, isSafeServiceVideoUrl, resolveServiceVideoUrl } from '../../lib/serviceVideo';
 import { slugify } from '../../lib/validation';
 import {
-  IconAlert,
   IconClose,
   IconEdit,
   IconPlus,
@@ -150,14 +149,7 @@ export const AdminServicesPage: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div className="admin-banner-notice">
-        <IconAlert size={18} style={{ color: 'var(--brand-accessible)', flexShrink: 0 }} />
-        <div>
-          <strong>Table Booking remains hidden at launch.</strong> Hidden services are excluded from
-          the public Services page, navigation, detail routes, and inquiry selectors until published
-          by an admin.
-        </div>
-      </div>
+      
 
       <div className="admin-card">
         <div className="admin-toolbar" style={{ justifyContent: 'space-between' }}>

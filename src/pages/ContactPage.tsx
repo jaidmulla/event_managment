@@ -179,7 +179,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <>
-      <section className="page-hero aurora-canvas contact-page-hero" style={{ paddingBottom: '2rem' }}>
+      <section data-half-hero className="page-hero aurora-canvas contact-page-hero" style={{ paddingBottom: '2rem' }}>
         <div className="aurora-orb aurora-orb--peach" aria-hidden="true" />
         <div className="aurora-orb aurora-orb--ice" aria-hidden="true" />
         <div className="aurora-orb aurora-orb--lavender" aria-hidden="true" />

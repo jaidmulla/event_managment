@@ -92,7 +92,7 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="admin-shell">
-      <aside className={`admin-sidebar ${sidebarOpen ? 'is-open' : ''}`} id="admin-sidebar" aria-label="Admin sidebar" aria-hidden={compact && !sidebarOpen}>
+      <aside className={`admin-sidebar ${sidebarOpen ? 'is-open' : ''}`} id="admin-sidebar" aria-label="Admin sidebar" ref={(el) => { if (el) el.inert = compact && !sidebarOpen; }}>
         <div className="admin-sidebar__brand">
           <img src={TRANCE_LOGO_URL} alt="Trance Events" className="admin-sidebar__logo" />
           <button

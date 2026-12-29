@@ -12,6 +12,7 @@ import { PRINCIPLE_FLATICON_MAP } from '../components/icons/serviceIconMap';
 import { publicPhoneHref } from '../lib/publicContact';
 import { SEED_SETTINGS } from '../lib/seedData';
 import './HomePage.css';
+import { UpcomingEventsSection } from "../components/sections/UpcomingEventsSection";
 
 
 export const HomePage: React.FC = () => {
@@ -60,6 +61,7 @@ export const HomePage: React.FC = () => {
         <UpcomingExperiencesSection />
               <AboutSection />
       <OurServicesShowcase />
+      <UpcomingEventsSection />
 
 
       {/* 3. OUR SERVICES — White header + full-bleed dark photo columns */}

@@ -50,7 +50,7 @@ export const ServiceDetailPage: React.FC = () => {
 
   return (
     <main className="sd-page">
-      <section className="sd-hero">
+      <section data-service-hero className="sd-hero">
         <img src={heroImg} alt="" className="sd-hero-bg" aria-hidden="true" />
         <div className="sd-hero-scrim" aria-hidden="true" />
         <div className="sd-container">
@@ -114,8 +114,8 @@ export const ServiceDetailPage: React.FC = () => {
             </aside>
           </div>
 
-          <section className="sd-gallery-section" aria-label="Visual Direction">
-            <p className="sd-eyebrow">Visual Direction</p>
+          <section data-gap-fix className="sd-gallery-section" aria-label="Visual Direction">
+            <p data-gap-label className="sd-eyebrow">Visual Direction</p>
             <h2 className="sd-section-title">Gallery &amp; Service Highlights</h2>
             <div className="sd-gallery-grid">
               {gallery.map((src, idx) => (
