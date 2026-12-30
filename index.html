@@ -23,6 +23,55 @@
     <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 </head>
   <body>
+<!-- trance-intro -->
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+<style>
+#ti{position:fixed;inset:0;z-index:2147483647;overflow:hidden;transition:opacity .6s}
+#ti .f{position:absolute;left:50%;top:50%;width:min(84vw,520px);height:min(84vh,760px);transform:translate(-50%,-50%);transform-origin:50% 65%;border-radius:999px 999px 0 0;box-shadow:0 0 0 10px #F07816,0 0 0 22px #fff,0 0 0 24px #F07816,0 0 0 300vmax #fff;perspective:1400px;transition:transform 1.4s cubic-bezier(.6,0,.8,.4)}
+#ti .c{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+#ti i{position:absolute;top:0;bottom:0;width:50.3%;background:linear-gradient(160deg,#ff9a3d,#F07816 55%,#d9660a);transition:transform 1.8s cubic-bezier(.7,0,.25,1)}
+#ti i:before{content:"";position:absolute;left:12%;right:12%;bottom:5%;height:24%;border:2px solid #fff;box-shadow:inset 0 0 0 6px #F07816,inset 0 0 0 7px #fff}
+#ti i:after{content:"";position:absolute;top:62%;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+#ti i.l{left:0;transform-origin:left;border-right:2px solid #fff}
+#ti i.r{right:0;transform-origin:right}
+#ti i.l:after{right:16px}#ti i.r:after{left:16px}
+#ti div.t{position:absolute;left:0;right:0;top:38%;text-align:center;color:#fff;transition:opacity .4s}
+#ti b{display:block;font:400 clamp(2.4rem,9vw,4.6rem) Italiana,Georgia,serif;letter-spacing:.2em;padding-left:.2em;text-shadow:0 2px 14px rgba(120,50,0,.45)}
+#ti span{font:600 .9rem system-ui,sans-serif;letter-spacing:.25em}
+#ti.open .t{opacity:0}
+#ti.open i.l{transform:rotateY(-105deg);transition-delay:.3s}
+#ti.open i.r{transform:rotateY(105deg);transition-delay:.3s}
+#ti.enter .f{transform:translate(-50%,-50%) scale(7)}
+#ti.gone{opacity:0}
+</style>
+<script>
+(function () {
+  if (location.pathname !== '/' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el = document.createElement('div'), root = document.documentElement, start;
+  el.id = 'ti';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<div class="f"><div class="c"><i class="l"></i><i class="r"></i><div class="t"><b>TRANCE</b><span>0%</span></div></div></div>';
+  el.querySelector('.c').style.perspective = '1400px';
+  document.body.appendChild(el);
+  root.style.overflow = 'hidden';
+  var num = el.querySelector('span');
+  function done() { root.style.overflow = ''; el.remove(); }
+  function step(t) {
+    start = start || t;
+    var p = Math.min(1, (t - start) / 2800);
+    num.textContent = Math.round(p * 100) + '%';
+    if (p < 1) return requestAnimationFrame(step);
+    var v = document.getElementById('heroVideo');
+    if (v) { v.currentTime = 0; v.play().catch(function () {}); }
+    el.classList.add('open');
+    setTimeout(function () { el.classList.add('enter'); }, 1600);
+    setTimeout(function () { el.classList.add('gone'); }, 2600);
+    setTimeout(done, 3200);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+<!-- /trance-intro -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

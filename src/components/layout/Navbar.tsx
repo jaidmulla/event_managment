@@ -142,7 +142,7 @@ export function Navbar() {
   const solidBar = scrolled || !home || menuOpen;
 
   return (
-    <div className={`navbar-wrap${solidBar ? ' is-scrolled' : ''}${home && !revealed && !menuOpen ? ' nav-at-top' : ''}`}>
+    <div className={`navbar-wrap${solidBar ? ' is-scrolled' : ''}${home && !revealed && !menuOpen ? '' : ''}`}>
       <header ref={headerRef} className={`navbar-editorial trance-nav-auto ${navHidden ? "trance-nav-auto--hidden" : ""}`} aria-label="Trance Events website header">
         <div className="navbar-editorial__inner">
           <Link
