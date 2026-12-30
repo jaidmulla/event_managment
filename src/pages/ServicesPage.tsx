@@ -34,6 +34,7 @@ export const ServicesPage: React.FC = () => {
                 <Link
                   to={`/services/${service.slug}`}
                   className="services-index-row"
+                  style={{ '--row-bg': `url("${img}")` } as React.CSSProperties}
                   onMouseEnter={() => setHoveredImg(img)}
                   onMouseLeave={() => setHoveredImg(null)}
                   onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY })}

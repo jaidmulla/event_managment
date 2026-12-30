@@ -24,10 +24,7 @@ export const Footer: React.FC = () => {
               />
             </Link>
             {tagline && <p className="footer-brand__tagline">{tagline}</p>}
-            <p className="footer-brand__desc">
-              Strategic business consultancy and refined event management — connecting curated
-              gifting, live artist coordination, and brand promotions into memorable experiences.
-            </p>
+            
           </div>
 
           <div>

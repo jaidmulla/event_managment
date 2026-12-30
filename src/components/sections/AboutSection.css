@@ -223,3 +223,9 @@
 /* heading-left-layout */
 .trance-about .trance-about-inner { align-items: start; }
 .trance-about .about-heading-left { margin-bottom: 1.75rem; }
+
+/* about-slideshow */
+.trance-about .trance-about-frame { position: relative; overflow: hidden; }
+.trance-about .trance-about-frame img.about-slide { opacity: 0; transition: opacity .6s ease; object-fit: cover; }
+.trance-about .trance-about-frame img.about-slide.is-on { opacity: 1; }
+.trance-about .trance-about-frame img.about-slide + img.about-slide { position: absolute; inset: 0; width: 100%; height: 100%; }

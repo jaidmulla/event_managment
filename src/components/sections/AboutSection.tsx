@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import slideTeam from '../../assets/images/about-team.jpg';
+import slideGala from '../../assets/images/hero-gala.jpg';
+import slideSummit from '../../assets/images/hero-summit.jpg';
 import { Link } from 'react-router-dom';
 import './AboutSection.css';
 
@@ -20,7 +23,20 @@ const PILLARS = [
   },
 ];
 
+const ABOUT_SLIDES = [
+  'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80',
+  slideTeam,
+  slideGala,
+  slideSummit,
+];
+
 export const AboutSection: React.FC = () => {
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setSlide((i) => (i + 1) % ABOUT_SLIDES.length), 4000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section id="about" className="trance-about" aria-labelledby="about-heading">
       <div className="trance-about-inner">
@@ -32,10 +48,14 @@ export const AboutSection: React.FC = () => {
           </h2>
           </div>
           <div className="trance-about-frame">
-            <img
-              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80"
-              alt="Trance Events and Management leadership team collaborating"
-            />
+            {ABOUT_SLIDES.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt={i === slide ? 'Trance Events and Management team and events' : ''}
+                className={`about-slide${i === slide ? ' is-on' : ''}`}
+              />
+            ))}
           </div>
           <div className="trance-about-stat">
             <span className="trance-about-stat-val">Pune</span>

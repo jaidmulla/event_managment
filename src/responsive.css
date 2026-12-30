@@ -158,20 +158,6 @@ img, video, iframe { max-width: 100%; }
   html body #root header.navbar-editorial #mobile-navigation a { display: flex !important; align-items: center; min-height: 46px; padding: 0 16px !important; border-radius: 14px !important; white-space: nowrap; }
 }
 
-/* home-nav-reveal */
-html body #root .navbar-wrap header.navbar-editorial {
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, visibility .55s !important;
-}
-html body #root .navbar-wrap.nav-at-top header.navbar-editorial {
-  transform: translate(-50%, -140%) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  html body #root .navbar-wrap header.navbar-editorial { transition: none !important; }
-}
-
 /* mobile-text-fix */
 @media (max-width: 640px) {
   html body #root #values :is(h3, h4, [class*="title"]) {
@@ -222,14 +208,6 @@ html body #root .navbar-wrap.nav-at-top header.navbar-editorial {
   }
   html body #root #about .trance-about-stat-val { font-size: 1.05rem !important; line-height: 1.1 !important; }
   html body #root #about .trance-about-stat-lbl { font-size: 0.55rem !important; letter-spacing: 0.1em !important; line-height: 1.3 !important; }
-}
-
-/* nav-stays-visible */
-html body #root .navbar-wrap:not(.nav-at-top) header.navbar-editorial {
-  transform: translate(-50%, 0) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
 }
 
 /* mobile-rhythm-center */
@@ -440,3 +418,113 @@ html body #root #values [data-icon-row][data-icon-row] > :is(p, :has(p), :has(h2
 html body #root #values [data-icon-row][data-icon-row] :has(> img):has(h2, h3, h4) { display: flex !important; align-items: center !important; gap: 16px !important; }
 html body #root #values [data-icon-row][data-icon-row] :is(img, :has(> img):not(:has(h2, h3, h4))) { width: 56px !important; height: 56px !important; min-width: 56px !important; flex: 0 0 56px !important; box-sizing: border-box !important; border-radius: 50% !important; object-fit: contain !important; }
 html body #root #values [data-icon-row][data-icon-row] :has(> img):not(:has(h2, h3, h4)) > img { width: 100% !important; height: 100% !important; min-width: 0 !important; }
+
+/* nav-always-visible */
+html body #root .navbar-wrap header.navbar-editorial,
+html body #root .navbar-wrap header.navbar-editorial.trance-nav-auto--hidden {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  translate: none !important;
+}
+
+/* client-round-2 */
+@media (min-width: 921px) {
+  html body #root header.navbar-editorial { width: min(calc(100% - 2rem), 1320px) !important; max-width: 1320px !important; }
+  html body #root header.navbar-editorial .navbar-editorial__inner { max-width: none !important; justify-content: space-between !important; }
+  html body #root header.navbar-editorial :is(.navbar-link, .navbar-inquiry) { white-space: nowrap !important; flex-shrink: 0; }
+}
+@media (min-width: 921px) and (max-width: 1150px) {
+  html body #root header.navbar-editorial nav { gap: 2px !important; }
+  html body #root header.navbar-editorial :is(.navbar-link, .navbar-inquiry) { padding-left: 10px !important; padding-right: 10px !important; letter-spacing: .06em !important; }
+}
+
+html body #root #about { background: linear-gradient(160deg, #ffffff 55%, #fff3e8) !important; }
+html body #root #about::before, html body #root #about::after { background: transparent !important; }
+html body #root #about h2, html body #root #about :is(.trance-about-lead, .trance-about-pillar-title) { color: #17212E !important; text-shadow: none !important; }
+html body #root #about :is(.trance-about-copy, .trance-about-pillar-desc) { color: #44505a !important; }
+html body #root #about :is(h2 em, .trance-about-eyebrow, .trance-about-pillar-num) { color: #F07816 !important; }
+html body #root #about .trance-about-btn-primary { background: #F07816 !important; border-color: #F07816 !important; color: #fff !important; }
+html body #root #about .trance-about-btn-secondary { background: transparent !important; border: 2px solid #17212E !important; color: #17212E !important; }
+
+html body #root:has(#hero) h2:not(#_) { font-family: 'Italiana', Georgia, serif !important; font-size: clamp(2rem, 4.5vw, 3.5rem) !important; font-weight: 400 !important; line-height: 1.15 !important; text-transform: none !important; letter-spacing: normal !important; }
+html body #root:has(#hero) h2:not(#_) * { font-family: inherit !important; font-size: inherit !important; }
+
+/* services-gap-fix */
+html body #root .trance-services-showcase { padding-top: 48px !important; margin-top: 0 !important; min-height: 0 !important; height: auto !important; justify-content: flex-start !important; }
+html body #root .trance-services-showcase > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
+html body #root #about { padding-bottom: 48px !important; margin-bottom: 0 !important; min-height: 0 !important; }
+
+/* about-top-left */
+html body #root #about { padding: 32px clamp(20px, 3vw, 48px) 48px !important; min-height: 0 !important; justify-content: flex-start !important; }
+html body #root #about .trance-about-inner { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; align-items: start !important; }
+html body #root #about .trance-about-media { align-self: start !important; position: relative !important; top: 0 !important; margin-top: 0 !important; }
+html body #root #about .about-heading-left { display: block; width: 100%; text-align: left !important; margin: 0 0 24px !important; }
+html body #root #about .about-heading-left * { text-align: left !important; margin-left: 0 !important; margin-top: 0 !important; justify-content: flex-start !important; }
+
+/* about-content-down */
+@media (min-width: 961px) {
+  html body #root #about .trance-about-content { margin-top: 110px !important; }
+}
+
+/* services-cards-page */
+html body #root .services-cards-page { min-height: 100vh; background: #f4efe6; padding-top: 120px; }
+html body #root .services-cards-page .trance-services-showcase { padding-top: 24px !important; padding-bottom: 64px !important; }
+html body #root .services-cards-page .trance-services-showcase a[href="/services"] { display: none !important; }
+html body #root .services-cards-page h2 { font-size: clamp(2.2rem, 5vw, 4rem) !important; }
+
+/* services-index-align */
+html body #root .services-index-preview { display: none !important; }
+html body #root .services-index-page { padding-top: 140px !important; }
+@media (min-width: 861px) {
+  html body #root .services-index-row { display: grid !important; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.2fr) 40px !important; column-gap: 24px !important; align-items: center !important; padding-left: 16px !important; padding-right: 16px !important; transform: none !important; }
+  html body #root .services-index-row > * { margin: 0 !important; transform: none !important; }
+  html body #root .services-index-arrow { justify-self: end; }
+}
+
+/* service-row-background */
+html body #root .services-index-row { transition: background-color .35s ease; }
+html body #root .services-index-row:is(:hover, :focus-visible, :active) {
+  background-image: linear-gradient(90deg, rgb(23 33 46 / .88), rgb(23 33 46 / .55)), var(--row-bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+html body #root .services-index-row:is(:hover, :focus-visible, :active) * { color: #fff !important; }
+
+/* service-row-bigger */
+html body #root .services-index-row { transition: min-height .45s ease, background-color .35s ease; min-height: 120px; }
+@media (min-width: 861px) {
+  html body #root .services-index-row:is(:hover, :focus-visible) { min-height: 360px !important; }
+}
+html body #root .services-index-row:is(:hover, :focus-visible, :active) {
+  background-image: linear-gradient(90deg, rgb(23 33 46 / .72), rgb(23 33 46 / .2) 50%, rgb(23 33 46 / .7)), var(--row-bg) !important;
+}
+html body #root .services-index-row:is(:hover, :focus-visible, :active) * { text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+
+/* services-top-gap */
+html body #root .services-index-page.services-index-page { padding-top: 104px !important; margin-top: 0 !important; justify-content: flex-start !important; align-content: flex-start !important; }
+html body #root .services-index-page .services-index-container { padding-top: 0 !important; margin-top: 0 !important; }
+html body #root .services-index-page .services-index-header { padding-top: 0 !important; margin-top: 0 !important; }
+html body #root .services-index-page .services-index-eyebrow { margin-top: 0 !important; }
+
+/* services-border-width */
+html body #root .services-index-page.services-index-page { padding-left: 0 !important; padding-right: 0 !important; }
+html body #root .services-index-page .services-index-container { max-width: none !important; width: 100% !important; margin: 0 !important; padding-left: clamp(20px, 3vw, 40px) !important; padding-right: clamp(20px, 3vw, 40px) !important; box-sizing: border-box !important; }
+html body #root .services-index-page .services-index-list { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
+
+/* services-light-theme */
+html body #root .services-index-page { background: linear-gradient(160deg, #ffffff 40%, #fff3e8) !important; min-height: 100vh; }
+html body #root .services-index-page :is(.services-index-title, .services-index-name) { color: #17212E !important; }
+html body #root .services-index-page :is(.services-index-subtitle, .services-index-desc) { color: #4a5560 !important; }
+html body #root .services-index-page :is(.services-index-eyebrow, .services-index-num, .services-index-arrow) { color: #F07816 !important; }
+html body #root .services-index-page :is(.services-index-header, .services-index-list, .services-index-list li, .services-index-row) { border-color: rgb(240 120 22 / .35) !important; }
+html body #root .services-index-page .services-index-row:is(:hover, :focus-visible, :active) * { color: #fff !important; }
+
+/* service-row-full */
+html body #root .services-index-page .services-index-row.services-index-row:is(:hover, :focus-visible, :active) {
+  min-height: 280px !important;
+  background-image: linear-gradient(90deg, rgb(23 33 46 / .6), rgb(23 33 46 / .3) 45%, rgb(23 33 46 / .65)), var(--row-bg) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: cover !important;
+}

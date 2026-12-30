@@ -16,7 +16,7 @@ type NavItem = { id: string; label: string; to: string; section?: string };
 const NAV_ITEMS: readonly NavItem[] = [
   { id: 'home', label: 'Home', to: '/' },
   { id: 'about', label: 'About Us', to: '/#about', section: 'about' },
-  { id: 'services', label: 'Services', to: '/services', section: '' },
+  { id: 'services', label: 'Services', to: '/services', section: 'home-services' },
   { id: 'events', label: 'Events', to: '/#upcoming-events', section: 'upcoming-events' },
   { id: 'values', label: 'Values', to: '/#values', section: 'values' },
   { id: 'contact', label: 'Contact', to: '/contact', section: 'home-contact' },
