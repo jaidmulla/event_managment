@@ -528,3 +528,35 @@ html body #root .services-index-page .services-index-row.services-index-row:is(:
   background-position: center !important;
   background-size: cover !important;
 }
+
+/* services-mobile-align */
+@media (max-width: 860px) {
+  html body #root .services-index-page .services-index-row.services-index-row {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) 24px !important;
+    grid-template-rows: auto auto !important;
+    align-content: center !important;
+    align-items: center !important;
+    gap: 10px 12px !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  html body #root .services-index-page .services-index-row > * { margin: 0 !important; padding: 0 !important; transform: none !important; text-align: left !important; max-width: none !important; }
+  html body #root .services-index-page .services-index-num { grid-area: 1 / 1 !important; }
+  html body #root .services-index-page .services-index-name { grid-area: 1 / 2 !important; font-size: 1.9rem !important; line-height: 1.2 !important; }
+  html body #root .services-index-page .services-index-arrow { grid-area: 1 / 3 !important; justify-self: end; }
+  html body #root .services-index-page .services-index-desc { grid-area: 2 / 2 / 3 / 4 !important; font-size: 1rem !important; line-height: 1.55 !important; }
+}
+
+/* footer-mobile-align */
+@media (max-width: 760px) {
+  html body #root footer { padding-left: 24px !important; padding-right: 24px !important; box-sizing: border-box; }
+  html body #root footer :has(> img),
+  html body #root footer :has(> a > img) { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; grid-column: 1 / -1 !important; width: 100% !important; }
+  html body #root footer img { margin-left: auto !important; margin-right: auto !important; }
+  html body #root footer li { margin: 0 !important; padding: 0 !important; }
+  html body #root footer ul { gap: 0 !important; margin-bottom: 0 !important; }
+  html body #root footer li a { display: flex !important; align-items: center; min-height: 40px !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
